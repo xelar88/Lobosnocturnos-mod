@@ -1,0 +1,1353 @@
+{
+ "formato": 1,
+ "motor": 1,
+ "version": 1,
+ "fecha": "2026-11-26",
+ "clan": "lobosnocturnos",
+ "servidores": [
+  "diosesmon"
+ ],
+ "categorias": {
+  "tp": {
+   "nombre": "Teletransporte",
+   "color": "#5CCB7A",
+   "icono": "minecraft:ender_pearl",
+   "panel": true,
+   "sonido": "tp",
+   "ocultable": true,
+   "orden": 0
+  },
+  "susurros": {
+   "nombre": "Privados",
+   "color": "#E0B04A",
+   "icono": "minecraft:writable_book",
+   "panel": true,
+   "sonido": "susurro",
+   "ocultable": true,
+   "orden": 1
+  },
+  "clan": {
+   "nombre": "Clan (app)",
+   "color": "#8E5CF0",
+   "icono": "minecraft:wolf_spawn_egg",
+   "panel": true,
+   "sonido": "clan",
+   "ocultable": false,
+   "orden": 2
+  },
+  "alianza": {
+   "nombre": "Alianza",
+   "color": "#B48CFF",
+   "icono": "minecraft:white_banner",
+   "panel": true,
+   "sonido": "alianza",
+   "ocultable": true,
+   "orden": 3
+  },
+  "raid": {
+   "nombre": "Raids",
+   "color": "#C77DFF",
+   "icono": "minecraft:nether_star",
+   "panel": true,
+   "sonido": "tp",
+   "ocultable": true,
+   "orden": 4
+  }
+ },
+ "listas": {
+  "tp": {
+   "vida": 30000,
+   "max": 10,
+   "legado": "tp.entrantes"
+  },
+  "tpSale": {
+   "vida": 30000,
+   "max": 1,
+   "legado": "tp.saliente"
+  },
+  "raid": {
+   "vida": 60000,
+   "max": 5
+  }
+ },
+ "comandos": {
+  "msg": {
+   "plantilla": "msg {nick} {texto}",
+   "ritmo": "enviar",
+   "web": true
+  },
+  "r": {
+   "plantilla": "r {texto}",
+   "ritmo": "enviar",
+   "web": true
+  },
+  "clan.chat": {
+   "plantilla": "clan chat {texto}",
+   "ritmo": "enviar",
+   "web": true
+  },
+  "tp.pedir": {
+   "plantilla": "tpa {nick}",
+   "ritmo": [
+    1,
+    10000
+   ],
+   "web": true
+  },
+  "tp.aceptar": {
+   "plantilla": "tpaccept {nick}",
+   "ritmo": [
+    1,
+    1000
+   ],
+   "web": false
+  },
+  "tp.rechazar": {
+   "plantilla": "tpcancel {nick}",
+   "ritmo": [
+    1,
+    1000
+   ],
+   "web": false
+  },
+  "tp.cancelar": {
+   "plantilla": "tpcancel",
+   "ritmo": [
+    1,
+    2000
+   ],
+   "web": false
+  },
+  "raid.unirse": {
+   "plantilla": "raids accept",
+   "ritmo": [
+    1,
+    2000
+   ],
+   "web": false,
+   "clic": "raids accept( {palabra})?"
+  },
+  "f.feed": {
+   "plantilla": "feed",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.heal": {
+   "plantilla": "heal",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.pokeheal": {
+   "plantilla": "pokeheal",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.repair": {
+   "plantilla": "repair",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.repair.todo": {
+   "plantilla": "repair all",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.p.add": {
+   "plantilla": "p member add {nick}",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": false
+  },
+  "f.p.promote": {
+   "plantilla": "p member promote {nick}",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": false
+  },
+  "f.back": {
+   "plantilla": "back",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.hat": {
+   "plantilla": "hat",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.ec": {
+   "plantilla": "enderchest",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.nv": {
+   "plantilla": "nv",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  },
+  "f.hatch": {
+   "plantilla": "hatch",
+   "ritmo": [
+    1,
+    3000
+   ],
+   "web": true
+  }
+ },
+ "reglas": [
+  {
+   "id": "susurro.entra",
+   "cat": "susurros",
+   "contiene": "recibido de",
+   "patron": "^Recibido de (?:\\[[^\\]]{1,24}\\] ?)*(?<nick>[A-Za-z0-9_]{2,16}) ?[»>›→➜⟶⇒►▶:] ?(?<texto>.{1,256})$",
+   "i": true,
+   "ocultar": "web",
+   "efectos": [
+    {
+     "guardar": "susurros",
+     "con": "{nick}",
+     "texto": "{texto}",
+     "propio": false
+    },
+    {
+     "recordar": "responder",
+     "valor": "{nick}"
+    }
+   ],
+   "aviso": {
+    "estilo": "panel",
+    "titulo": "Privado · {nick}",
+    "texto": "{texto}",
+    "icono": "lobos:cara",
+    "cara": "{nick}",
+    "narrar": "Privado de {nick}: {texto}",
+    "pliega": true
+   },
+   "botones": [
+    {
+     "id": "responder",
+     "texto": "Responder",
+     "abrir": "#/chat/susurros/{nick}",
+     "consume": false
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Recibido de Brisa_99 » hola que tal",
+      "campos": {
+       "nick": "Brisa_99",
+       "texto": "hola que tal"
+      }
+     },
+     {
+      "linea": "Recibido de Brisa_99 » :skull:",
+      "campos": {
+       "nick": "Brisa_99",
+       "texto": ":skull:"
+      }
+     }
+    ],
+    "no": [
+     "[Clan] Brisa_99 » Recibido de Lobo_Prueba » hola"
+    ]
+   }
+  },
+  {
+   "id": "susurro.sale",
+   "cat": "susurros",
+   "contiene": "enviado a",
+   "patron": "^Enviado a (?:\\[[^\\]]{1,24}\\] ?)*(?<nick>[A-Za-z0-9_]{2,16}) ?[»>›→➜⟶⇒►▶:] ?(?<texto>.{1,256})$",
+   "i": true,
+   "ocultar": "web",
+   "web": false,
+   "efectos": [
+    {
+     "guardar": "susurros",
+     "con": "{nick}",
+     "texto": "{texto}",
+     "propio": true
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Enviado a Brisa_99 » qué tal",
+      "campos": {
+       "nick": "Brisa_99",
+       "texto": "qué tal"
+      }
+     }
+    ],
+    "no": [
+     "Solicitud enviada a Brisa_99."
+    ]
+   }
+  },
+  {
+   "id": "susurro.falla",
+   "cat": "susurros",
+   "contiene": "los tiene desactivados",
+   "patron": "^No puedes enviar mensajes a (?<nick>[A-Za-z0-9_]{2,16}) porque los tiene desactivados\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "legado": {
+    "tipo": "chatFallo",
+    "datos": {
+     "canal": "susurros",
+     "con": "{nick}",
+     "motivo": "desactivados"
+    }
+   },
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Privado no enviado",
+    "texto": "{nick} tiene los privados desactivados",
+    "color": "#E05A5A"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "No puedes enviar mensajes a Brisa_99 porque los tiene desactivados.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "clan.chat",
+   "cat": "alianza",
+   "contiene": "clan",
+   "patron": "^(?:\\[[^\\]]{1,24}\\] ?)*Clan ?Chat ?(?:\\[(?<clan>[^\\]]{1,24})\\] ?)?[»>›→➜⟶⇒►▶:]? ?(?:\\[(?<rango>[^\\]]{1,24})\\] ?)*(?<nick>[A-Za-z0-9_]{2,16}) ?[»>›→➜⟶⇒►▶⏩:|] ?(?<texto>.{1,256})$",
+   "i": true,
+   "si": {
+    "nick": "!yo"
+   },
+   "ocultar": "web",
+   "efectos": [
+    {
+     "guardar": "alianza",
+     "con": "{nick}",
+     "texto": "{texto}",
+     "rango": "{rango}",
+     "clan": "{clan}",
+     "propio": false
+    }
+   ],
+   "aviso": {
+    "estilo": "panel",
+    "titulo": "Alianza · {nick}",
+    "texto": "{texto}",
+    "icono": "lobos:cara",
+    "cara": "{nick}",
+    "narrar": "Alianza de {nick}: {texto}",
+    "pliega": true
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Clan Chat → [Miembro] Brisa_99 ⏩ buenas noches",
+      "campos": {
+       "nick": "Brisa_99",
+       "texto": "buenas noches",
+       "rango": "miembro",
+       "clan": ""
+      }
+     },
+     {
+      "linea": "Clan Chat [Aliados] → [Miembro] Brisa_99 ⏩ vamos a la raid",
+      "campos": {
+       "nick": "Brisa_99",
+       "texto": "vamos a la raid",
+       "clan": "Aliados"
+      }
+     },
+     {
+      "linea": "Clan Chat → [Lider] Brisa_99 ⏩ hola",
+      "campos": {
+       "rango": "lider"
+      }
+     },
+     {
+      "linea": "Clan Chat → [Miembro] Brisa_99 ⏩ Lobo_Prueba quiere teletransportarse a ti",
+      "campos": {
+       "texto": "Lobo_Prueba quiere teletransportarse a ti"
+      }
+     }
+    ],
+    "no": [
+     "Recibido de Brisa_99 » clan chat → hola",
+     "Clan Chat → [Miembro] Lobo_Prueba ⏩ yo mismo"
+    ]
+   }
+  },
+  {
+   "id": "clan.chat.propio",
+   "cat": "alianza",
+   "contiene": "clan",
+   "patron": "^(?:\\[[^\\]]{1,24}\\] ?)*Clan ?Chat ?(?:\\[(?<clan>[^\\]]{1,24})\\] ?)?[»>›→➜⟶⇒►▶:]? ?(?:\\[(?<rango>[^\\]]{1,24})\\] ?)*(?<nick>[A-Za-z0-9_]{2,16}) ?[»>›→➜⟶⇒►▶⏩:|] ?(?<texto>.{1,256})$",
+   "i": true,
+   "si": {
+    "nick": "yo"
+   },
+   "ocultar": "web",
+   "web": false,
+   "efectos": [
+    {
+     "guardar": "alianza",
+     "con": "{nick}",
+     "texto": "{texto}",
+     "rango": "{rango}",
+     "clan": "{clan}",
+     "propio": true
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Clan Chat → [Miembro] Lobo_Prueba ⏩ yo mismo",
+      "campos": {
+       "nick": "Lobo_Prueba",
+       "texto": "yo mismo"
+      }
+     }
+    ],
+    "no": [
+     "Clan Chat → [Miembro] Brisa_99 ⏩ buenas"
+    ]
+   }
+  },
+  {
+   "id": "tp.pide",
+   "cat": "tp",
+   "contiene": "quiere teletransport",
+   "patron": "^(?:\\[[^\\]]{1,24}\\] ?)*(?<nick>[A-Za-z0-9_]{2,16}) quiere teletransportar(?:se|te)\\b.{0,80}$",
+   "i": true,
+   "si": {
+    "nick": "!yo"
+   },
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tp",
+     "abrir": "{nick}"
+    }
+   ],
+   "aviso": {
+    "estilo": "panel",
+    "titulo": "Teletransporte · {nick}",
+    "texto": "quiere ir hacia ti",
+    "icono": "lobos:cara",
+    "cara": "{nick}",
+    "narrar": "{nick} quiere teletransportarse a ti",
+    "cuenta": true
+   },
+   "botones": [
+    {
+     "id": "aceptar",
+     "texto": "Aceptar",
+     "cmd": "tp.aceptar",
+     "tecla": "si"
+    },
+    {
+     "id": "rechazar",
+     "texto": "Rechazar",
+     "cmd": "tp.rechazar",
+     "tecla": "no"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Brisa_99 quiere teletransportarse a ti. Usa /tpaccept o /tpcancel.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ],
+    "no": [
+     "Recibido de Brisa_99 » Lobo_Prueba quiere teletransportarse a ti",
+     "Lobo_Prueba quiere teletransportarse a ti."
+    ]
+   }
+  },
+  {
+   "id": "tp.pideAqui",
+   "cat": "tp",
+   "contiene": "quiere que te teletransportes",
+   "patron": "^(?:\\[[^\\]]{1,24}\\] ?)*(?<nick>[A-Za-z0-9_]{2,16}) quiere que te teletransportes a .{1,80}$",
+   "i": true,
+   "si": {
+    "nick": "!yo"
+   },
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tp",
+     "abrir": "{nick}"
+    }
+   ],
+   "aviso": {
+    "estilo": "panel",
+    "titulo": "Teletransporte · {nick}",
+    "texto": "quiere que vayas",
+    "icono": "lobos:cara",
+    "cara": "{nick}",
+    "narrar": "{nick} quiere que te teletransportes a él",
+    "cuenta": true
+   },
+   "botones": [
+    {
+     "id": "aceptar",
+     "texto": "Ir",
+     "cmd": "tp.aceptar",
+     "tecla": "si"
+    },
+    {
+     "id": "rechazar",
+     "texto": "Rechazar",
+     "cmd": "tp.rechazar",
+     "tecla": "no"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Brisa_99 quiere que te teletransportes a él. Usa /tpaccept o /tpcancel.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ],
+    "no": [
+     "Lobo_Prueba quiere que te teletransportes a él. Usa /tpaccept o /tpcancel."
+    ]
+   }
+  },
+  {
+   "id": "tp.enviada",
+   "cat": "tp",
+   "contiene": "solicitud enviada a ",
+   "patron": "^Solicitud enviada a (?<nick>[A-Za-z0-9_]{2,16})\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tpSale",
+     "abrir": "{nick}"
+    }
+   ],
+   "legado": {
+    "tipo": "tpRespuesta",
+    "datos": {
+     "nick": "{nick}",
+     "estado": "enviada"
+    }
+   },
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Solicitud de TP enviada",
+    "texto": "A {nick} · tiene 30 s para aceptar"
+   },
+   "botones": [
+    {
+     "id": "cancelar",
+     "texto": "Cancelar",
+     "cmd": "tp.cancelar"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Solicitud enviada a Brisa_99.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ],
+    "no": [
+     "Solicitud enviada al lider de la raid."
+    ]
+   }
+  },
+  {
+   "id": "tp.aceptadaPor",
+   "cat": "tp",
+   "contiene": "aceptó tu solicitud",
+   "patron": "^(?<nick>[A-Za-z0-9_]{2,16}) aceptó tu solicitud\\b.{0,80}$",
+   "i": true,
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tpSale",
+     "cerrar": "*"
+    }
+   ],
+   "legado": {
+    "tipo": "tpRespuesta",
+    "datos": {
+     "nick": "{nick}",
+     "estado": "aceptada"
+    }
+   },
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "{nick} aceptó tu TP",
+    "texto": ""
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Brisa_99 aceptó tu solicitud. Conectando al mundo...",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     },
+     {
+      "linea": "Brisa_99 aceptó tu solicitud. Teletransportándote en 3s...",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.llegada",
+   "cat": "tp",
+   "contiene": "teletransportado a ",
+   "patron": "^Teletransportado a (?<nick>[A-Za-z0-9_]{2,16})\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "web": false,
+   "legado": {
+    "tipo": "tpRespuesta",
+    "datos": {
+     "nick": "{nick}",
+     "estado": "llegada"
+    }
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Teletransportado a Brisa_99.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ],
+    "no": [
+     "Teletransportado a tu última ubicación."
+    ]
+   }
+  },
+  {
+   "id": "tp.yoAcepto",
+   "cat": "tp",
+   "contiene": "aceptada",
+   "patron": "^Solicitud (?:de teletransporte )?aceptada\\b.{0,40}$",
+   "i": true,
+   "ocultar": "web",
+   "web": false,
+   "efectos": [
+    {
+     "lista": "tp",
+     "cerrar": "@unica"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Solicitud de teletransporte aceptada.",
+      "campos": {}
+     },
+     {
+      "linea": "Solicitud aceptada. Conectando al mundo...",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.caducaEntrante",
+   "cat": "tp",
+   "contiene": "expiró",
+   "patron": "^La solicitud de teletransporte de (?<nick>[A-Za-z0-9_]{2,16}) expiró\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "web": false,
+   "efectos": [
+    {
+     "lista": "tp",
+     "cerrar": "{nick}"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "La solicitud de teletransporte de Brisa_99 expiró.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.caducaSaliente",
+   "cat": "tp",
+   "contiene": "expiró",
+   "patron": "^Tu solicitud de teletransporte expiró\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tpSale",
+     "cerrar": "*"
+    }
+   ],
+   "legado": {
+    "tipo": "tpRespuesta",
+    "datos": {
+     "nick": "{cerrado}",
+     "estado": "caducada"
+    }
+   },
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Tu solicitud de TP caducó",
+    "texto": ""
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Tu solicitud de teletransporte expiró.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.cancelaEntrante",
+   "cat": "tp",
+   "contiene": "canceló la solicitud",
+   "patron": "^(?<nick>[A-Za-z0-9_]{2,16}) canceló la solicitud\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "web": false,
+   "efectos": [
+    {
+     "lista": "tp",
+     "cerrar": "{nick}"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Brisa_99 canceló la solicitud.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.cancelada",
+   "cat": "tp",
+   "contiene": "solicitud cancelada",
+   "patron": "^Solicitud cancelada\\.?$",
+   "i": true,
+   "si": {
+    "lista:tpSale": "llena"
+   },
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tpSale",
+     "cerrar": "*"
+    }
+   ],
+   "legado": {
+    "tipo": "tpRespuesta",
+    "datos": {
+     "nick": "{cerrado}",
+     "estado": "cancelada"
+    }
+   },
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Solicitud de TP cancelada",
+    "texto": ""
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Solicitud cancelada.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.canceladaSuelta",
+   "cat": "tp",
+   "contiene": "solicitud cancelada",
+   "patron": "^Solicitud cancelada\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "web": false,
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Solicitud cancelada.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.noAcepta",
+   "cat": "tp",
+   "contiene": "no acepta solicitudes",
+   "patron": "^(?<nick>[A-Za-z0-9_]{2,16}) no acepta solicitudes de teletransporte\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tpSale",
+     "cerrar": "*"
+    }
+   ],
+   "legado": {
+    "tipo": "tpRespuesta",
+    "datos": {
+     "nick": "{nick}",
+     "estado": "rechaza"
+    }
+   },
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "{nick} no acepta TP",
+    "texto": "",
+    "color": "#E05A5A"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Brisa_99 no acepta solicitudes de teletransporte.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ],
+    "no": [
+     "[Tag] Brisa_99 » no acepta solicitudes de teletransporte xd"
+    ]
+   }
+  },
+  {
+   "id": "tp.sinSolicitudes",
+   "cat": "tp",
+   "contiene": "no hay solicitudes",
+   "patron": "^No hay solicitudes válidas\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "efectos": [
+    {
+     "lista": "tp",
+     "cerrar": "*"
+    }
+   ],
+   "legado": {
+    "tipo": "tpRespuesta",
+    "datos": {
+     "nick": "",
+     "estado": "sin-solicitudes"
+    }
+   },
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "No hay peticiones de TP válidas",
+    "texto": "",
+    "color": "#E05A5A"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "No hay solicitudes válidas.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "tp.yaPendiente",
+   "cat": "tp",
+   "contiene": "ya tienes una solicitud pendiente",
+   "patron": "^Ya tienes una solicitud pendiente\\. Usa /tpcancel primero\\.?$",
+   "i": true,
+   "ocultar": "web",
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Ya tienes una petición de TP enviada",
+    "texto": "Cancélala antes de pedir otra"
+   },
+   "botones": [
+    {
+     "id": "cancelar",
+     "texto": "Cancelar la mía",
+     "cmd": "tp.cancelar",
+     "tecla": "no"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Ya tienes una solicitud pendiente. Usa /tpcancel primero.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.invita",
+   "cat": "raid",
+   "contiene": "te invita a una raid",
+   "patron": "^(?<nick>[A-Za-z0-9_]{2,16}) te invita a una raid de (?<numero>[1-7]) estrellas? \\((?<palabra>[A-Za-z0-9 _.'-]{1,30})\\)\\.?$",
+   "i": true,
+   "si": {
+    "nick": "!yo"
+   },
+   "ocultar": "hud",
+   "efectos": [
+    {
+     "lista": "raid",
+     "abrir": "{nick}"
+    }
+   ],
+   "aviso": {
+    "estilo": "panel",
+    "titulo": "Raid · {nick}",
+    "texto": "{numero}★ · {palabra}",
+    "icono": "lobos:cara",
+    "cara": "{nick}",
+    "narrar": "{nick} te invita a una raid de {numero} estrellas, {palabra}",
+    "cuenta": true
+   },
+   "botones": [
+    {
+     "id": "unirse",
+     "texto": "Unirse",
+     "cmd": "raid.unirse",
+     "tecla": "si"
+    },
+    {
+     "id": "ignorar",
+     "texto": "Ignorar",
+     "cerrar": true,
+     "tecla": "no"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Brisa_99 te invita a una raid de 1 estrellas (froakie).",
+      "campos": {
+       "nick": "Brisa_99",
+       "numero": "1",
+       "palabra": "froakie"
+      }
+     },
+     {
+      "linea": "Brisa_99 te invita a una raid de 5 estrellas (darkrai).",
+      "campos": {
+       "numero": "5",
+       "palabra": "darkrai"
+      }
+     }
+    ],
+    "no": [
+     "Brisa_99 » quien me invita a raid",
+     "Recibido de Brisa_99 » Lobo_Prueba te invita a una raid de 5 estrellas (mew).",
+     "Lobo_Prueba te invita a una raid de 1 estrellas (froakie)."
+    ]
+   }
+  },
+  {
+   "id": "raid.unirseLinea",
+   "cat": "raid",
+   "contiene": "/raids accept",
+   "patron": "^\\[Unirse\\] Haz clic o usa /raids accept para entrar\\.?$",
+   "i": true,
+   "ocultar": "hud",
+   "web": false,
+   "efectos": [
+    {
+     "lista": "raid",
+     "clic": "@ultima"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "[Unirse] Haz clic o usa /raids accept para entrar.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.dentro",
+   "cat": "raid",
+   "contiene": "ya estas en la sala de la raid",
+   "patron": "^Ya estas en la sala de la raid\\.?$",
+   "i": true,
+   "efectos": [
+    {
+     "lista": "raid",
+     "cerrar": "*"
+    }
+   ],
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "Estás en la sala"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Ya estas en la sala de la raid.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.estado",
+   "cat": "raid",
+   "contiene": "raid",
+   "patron": "^(?<texto>Preparando la arena de la raid|La raid comienza|Habeis derrotado al jefe de la raid|Recompensas de la raid entregadas|La raid ha fracasado|Solicitud enviada al lider de la raid)(?:\\.\\.\\.|\\.)?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "{texto}"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "La raid comienza.",
+      "campos": {
+       "texto": "La raid comienza"
+      }
+     },
+     {
+      "linea": "Preparando la arena de la raid...",
+      "campos": {
+       "texto": "Preparando la arena de la raid"
+      }
+     },
+     {
+      "linea": "Habeis derrotado al jefe de la raid.",
+      "campos": {
+       "texto": "Habeis derrotado al jefe de la raid"
+      }
+     }
+    ],
+    "no": [
+     "Brisa_99 » La raid comienza."
+    ]
+   }
+  },
+  {
+   "id": "raid.escudo",
+   "cat": "raid",
+   "contiene": "levantado un escudo",
+   "patron": "^El jefe ha levantado un escudo\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "El jefe ha levantado un escudo"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "El jefe ha levantado un escudo.",
+      "campos": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.creada",
+   "cat": "raid",
+   "contiene": "estrellas creada",
+   "patron": "^Raid de (?<numero>[1-7]) estrellas? creada\\. Invita a tu party y pulsa Empezar\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "Raid de {numero}★ creada: invita a tu party"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Raid de 2 estrellas creada. Invita a tu party y pulsa Empezar.",
+      "campos": {
+       "numero": "2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.quiereUnirse",
+   "cat": "raid",
+   "contiene": "quiere unirse a tu raid",
+   "patron": "^(?<nick>[A-Za-z0-9_]{2,16}) quiere unirse a tu raid\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "panel",
+    "titulo": "Raid · {nick}",
+    "texto": "quiere unirse a tu raid",
+    "icono": "lobos:cara",
+    "cara": "{nick}",
+    "narrar": "{nick} quiere unirse a tu raid",
+    "seg": 8
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Brisa_99 quiere unirse a tu raid.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.invitacionEnviada",
+   "cat": "raid",
+   "contiene": "invitacion enviada a ",
+   "patron": "^Invitacion enviada a (?<nick>[A-Za-z0-9_]{2,16})\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "Invitación enviada a {nick}"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Invitacion enviada a Brisa_99.",
+      "campos": {
+       "nick": "Brisa_99"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.espera",
+   "cat": "raid",
+   "contiene": "ya completaste una raid",
+   "patron": "^Ya completaste una raid hace poco\\. Podras hacer otra dentro de (?<numero>[0-9]{1,3}) min\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "Podrás hacer otra dentro de {numero} min",
+    "color": "#E05A5A"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Ya completaste una raid hace poco. Podras hacer otra dentro de 21 min.",
+      "campos": {
+       "numero": "21"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.salir",
+   "cat": "raid",
+   "contiene": "la raid",
+   "patron": "^(?<texto>Has abandonado la raid|Has huido de la raid)\\.?$",
+   "i": true,
+   "efectos": [
+    {
+     "lista": "raid",
+     "cerrar": "*"
+    }
+   ],
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "{texto}"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Has abandonado la raid.",
+      "campos": {
+       "texto": "Has abandonado la raid"
+      }
+     },
+     {
+      "linea": "Has huido de la raid.",
+      "campos": {
+       "texto": "Has huido de la raid"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.error.empezado",
+   "cat": "raid",
+   "contiene": "ya ha empezado",
+   "patron": "^(?<texto>Esta raid ya ha empezado)\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "{texto}",
+    "color": "#E05A5A"
+   },
+   "efectos": [
+    {
+     "lista": "raid",
+     "cerrar": "@ultima"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Esta raid ya ha empezado.",
+      "campos": {
+       "texto": "Esta raid ya ha empezado"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.error.empezo",
+   "cat": "raid",
+   "contiene": "la raid ya empezo",
+   "patron": "^(?<texto>La raid ya empezo)\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "{texto}",
+    "color": "#E05A5A"
+   },
+   "efectos": [
+    {
+     "lista": "raid",
+     "cerrar": "@ultima"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "La raid ya empezo.",
+      "campos": {
+       "texto": "La raid ya empezo"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.error.invitacion",
+   "cat": "raid",
+   "contiene": "ninguna invitacion",
+   "patron": "^(?<texto>No tienes ninguna invitacion de ese jugador)\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "{texto}",
+    "color": "#E05A5A"
+   },
+   "efectos": [
+    {
+     "lista": "raid",
+     "cerrar": "@ultima"
+    }
+   ],
+   "pruebas": {
+    "si": [
+     {
+      "linea": "No tienes ninguna invitacion de ese jugador.",
+      "campos": {
+       "texto": "No tienes ninguna invitacion de ese jugador"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid.error.party",
+   "cat": "raid",
+   "contiene": "ya estas en una party",
+   "patron": "^(?<texto>Ya estas en una party)\\.?$",
+   "i": true,
+   "aviso": {
+    "estilo": "corto",
+    "titulo": "Raid",
+    "texto": "{texto}",
+    "color": "#E05A5A"
+   },
+   "pruebas": {
+    "si": [
+     {
+      "linea": "Ya estas en una party.",
+      "campos": {
+       "texto": "Ya estas en una party"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

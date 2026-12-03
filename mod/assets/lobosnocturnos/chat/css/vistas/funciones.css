@@ -1,0 +1,77 @@
+/* vistas/funciones.css · Funciones (#/funciones): rejilla de tarjetas con los comandos de cada día.
+   El aspecto de las tarjetas es el del panel de cada tema; aquí solo rejilla y espacios con tokens. */
+
+.funciones { display: flex; flex-direction: column; gap: var(--e-rejilla); min-width: 0; padding-bottom: var(--e-pagina); }
+.funciones__cab { display: flex; flex-direction: column; gap: var(--e-1); }
+.funciones__titulo { display: flex; align-items: center; gap: var(--e-2); color: var(--c-texto); }
+.funciones__titulo > .ico { color: var(--c-texto-2); }
+/* Mosaico (29-nov-2026): 12 columnas; cada tarjeta su ancho y todas las de una fila igual de altas (sin huecos).
+   Filas: Atajos 12 (sus 5 en una fila) · Curar 5 + Reparar 4 + AFK 3 · Pagar 4 + Miembros de /p 4 + Tus teclas 4. */
+.funciones__rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; gap: var(--e-rejilla); align-items: stretch; }
+.funciones__rejilla > .func { grid-column: span 4; min-width: 0; }
+.funciones__rejilla > .func[data-func="atajos"] { grid-column: 1 / -1; }
+.funciones__rejilla > .func[data-func="curar"] { grid-column: span 5; }
+.funciones__rejilla > .func[data-func="afk"] { grid-column: span 3; }
+.func[data-func="atajos"] .func__azulejos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.func[data-func="curar"] .func__azulejos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .func[data-func="atajos"] .func__azulejos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .func[data-func="atajos"] .func__azulejos, .func[data-func="curar"] .func__azulejos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) {
+  .funciones__rejilla { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .funciones__rejilla > .func, .funciones__rejilla > .func[data-func] { grid-column: span 3; }
+  .funciones__rejilla > .func[data-func="atajos"] { grid-column: span 6; }
+}
+@media (max-width: 700px) {
+  .funciones__rejilla > .func, .funciones__rejilla > .func[data-func] { grid-column: 1 / -1; }
+}
+
+/* Azulejo: un comando = icono + nombre + el comando en pequeño */
+.func__azulejos { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--e-2); }
+.func[data-func="reparar"] .func__azulejos, .func[data-func="parcela"] .func__azulejos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.azulejo { display: flex; align-items: center; gap: var(--e-2); min-width: 0; min-height: 52px; padding: var(--e-2); border: 0;
+  border-radius: var(--r-2); background: var(--c-sup-2); color: var(--c-texto); font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--m-rapido) var(--m-salida), transform var(--m-rapido) var(--m-salida); }
+.azulejo:hover, .azulejo:focus-visible { background: var(--c-sup-3); }
+.azulejo:active { transform: translateY(1px); }
+.azulejo[aria-busy="true"] { opacity: .6; cursor: progress; }
+.azulejo__icono { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-chip);
+  background: var(--c-seleccion-suave); color: var(--c-seleccion); }
+.azulejo__texto { display: flex; flex-direction: column; min-width: 0; }
+.azulejo__rotulo { font-weight: 700; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 520px) { .azulejo { flex-direction: column; align-items: flex-start; } }
+.azulejo__cmd { font-family: var(--f-mono, monospace); font-size: var(--t-1, 12px); color: var(--c-texto-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.azulejo--grande { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 96px; padding: var(--e-3); }
+.azulejo--grande .azulejo__icono { width: 40px; height: 40px; background: var(--c-accion); color: var(--c-sobre-accion); }
+.func__titulo p { margin: 2px 0 0; }
+
+.func > .panel__cuerpo { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-4); height: 100%; }
+.func__cab { display: flex; align-items: flex-start; gap: var(--e-3); }
+.func__icono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-chip);
+  background: var(--c-seleccion-suave); color: var(--c-seleccion); }
+.func__cuerpo { display: flex; flex-direction: column; gap: var(--e-2); }
+.func__fila { display: grid; grid-template-columns: 1fr 120px; gap: var(--e-2); }
+.func__botones { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.func__botones > .btn { flex: 1 1 auto; }
+.func__nota { margin: 0; }
+.func__estado { display: inline-flex; align-items: center; gap: var(--e-1); color: var(--c-texto-2); }
+.func__comando { display: block; padding: var(--e-3); font-family: var(--f-mono, monospace); background: var(--c-fondo-velo); border-radius: var(--r-campo); user-select: all; }
+.func[data-func="afk"] .btn[aria-pressed="true"] { background: var(--c-moneda-suave); }
+.func__teclas { display: flex; flex-direction: column; gap: var(--e-1); margin: 0; }
+.func__tecla { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); }
+.func__tecla dt { color: var(--c-texto-2); }
+.func__tecla dd { margin: 0; }
+.func__tecla kbd { display: inline-block; min-width: 28px; padding: 2px var(--e-2); text-align: center; font-family: var(--f-mono, monospace);
+  font-size: var(--t-1, 12px); border: 1px solid var(--c-borde); border-bottom-width: 2px; border-radius: var(--r-chip); background: var(--c-fondo-velo); color: var(--c-texto); }
+
+/* Tus atajos (29-nov-2026): hasta 6 favoritos arriba del todo. */
+.fav > .panel__cuerpo { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-4); }
+.fav__cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); }
+.fav__fila { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--e-2); }
+@media (max-width: 1100px) { .fav__fila { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .fav__fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fav__vacio { grid-column: 1 / -1; margin: 0; }
+.fav__elegir { display: flex; flex-direction: column; gap: var(--e-3); }
+.fav__casillas { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--e-1) var(--e-3); }
+.fav__casilla { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: var(--e-2); align-items: center; padding: var(--e-1) 0; cursor: pointer; }
+.fav__casilla > input { grid-row: span 2; accent-color: var(--c-seleccion); width: 16px; height: 16px; }
+.fav__casilla > input:disabled, .fav__casilla > input:disabled ~ * { opacity: .5; cursor: default; }

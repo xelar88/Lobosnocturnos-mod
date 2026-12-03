@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Base A · trama de pelaje: trazos cortos y curvos en la misma dirección. Obra del clan. -->
+  <g fill="none" stroke="#D9C7FF" stroke-linecap="round" stroke-width="1" stroke-opacity=".07">
+    <path d="M4 10 q5 -3 10 -1"/><path d="M22 6 q5 -3 10 -1"/><path d="M42 12 q5 -3 10 -1"/>
+    <path d="M12 26 q5 -3 10 -1"/><path d="M34 28 q5 -3 10 -1"/><path d="M52 22 q5 -3 10 -1"/>
+    <path d="M2 42 q5 -3 10 -1"/><path d="M24 44 q5 -3 10 -1"/><path d="M44 40 q5 -3 10 -1"/>
+    <path d="M14 58 q5 -3 10 -1"/><path d="M36 60 q5 -3 10 -1"/><path d="M54 56 q5 -3 10 -1"/>
+  </g>
+</svg>

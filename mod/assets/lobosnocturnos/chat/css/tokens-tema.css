@@ -1,0 +1,130 @@
+/* tokens-tema.css · segunda mitad del contrato de temas (la primera es css/tokens.css, generada).
+   Aquí viven los tokens de MARCO, FORMA, TIPOGRAFÍA y DISPOSICIÓN con su valor por defecto.
+   Un tema (temas/<id>/tema.css) redefine los que quiera en :root[data-tema="<id>"].
+   Documentación completa: temas/CONTRATO.md. Escrito a mano (no lo genera tokens.py). */
+
+:root {
+  /* ---- Fondos compuestos (aceptan color o degradado; NUNCA url(): eso va en una regla) ---- */
+  --fondo-pagina: var(--c-fondo);
+  --fondo-menu: var(--c-sup-1);
+  --fondo-barra: var(--c-fondo);
+  --fondo-panel: var(--c-sup-1);
+  --fondo-panel-alto: var(--c-sup-2);
+  --fondo-panel-luz: radial-gradient(240px circle at 0 0, var(--c-resplandor), var(--c-fondo-nada)), var(--c-sup-1);
+  --fondo-dialogo: var(--c-sup-1);
+  --fondo-tabla-cab: var(--c-sup-1);
+  --fondo-portada:
+    radial-gradient(55% 150% at 78% 30%, var(--c-bruma-epica), var(--c-fondo-nada)),
+    radial-gradient(40% 120% at 52% 115%, var(--c-bruma-hielo), var(--c-fondo-nada)),
+    var(--c-sup-1);
+  --fondo-arte: radial-gradient(closest-side, var(--c-bruma-hielo), var(--c-fondo-nada)), var(--c-sup-2);
+  --fondo-op-activa: none;
+
+  /* ---- Marco ---- */
+  --borde-ancho: 1px;
+  --borde-panel: linear-gradient(180deg, var(--c-luz-alta), var(--c-fondo-nada) 48px), var(--c-linea);
+  --borde-control: linear-gradient(180deg, var(--c-luz-alta), var(--c-fondo-nada)), var(--c-linea);
+  --c-linea-menu: var(--c-linea);
+  --c-menu-texto: var(--c-texto-2);
+  --c-menu-activo: var(--c-texto);
+  --c-menu-marca: var(--c-seleccion);
+  --c-silueta: var(--c-fondo);
+  --c-barra-vacia: var(--c-sup-2);
+  --c-barra-vacia-alta: var(--c-sup-3);
+  --c-desliz: var(--c-sup-3);
+  --c-desliz-fondo: var(--c-fondo);
+
+  /* ---- Radios por pieza (los generales --r-1, --r-2 y --r-pildora están en tokens.css) ---- */
+  --r-panel: 0px;
+  --r-portada: 0px;
+  --r-tarjeta: 0px;
+  --r-dialogo: 0px;
+  --r-toast: 0px;
+  --r-boton: 0px;
+  --r-boton-plano: var(--r-1);
+  --r-campo: 0px;
+  --r-chip: 0px;
+  --r-tipo: var(--r-1);
+  --r-etiq: var(--r-1);
+  --r-segmento: var(--r-1);
+  --r-seg: var(--r-1);
+  --r-caja: var(--r-2);
+  --r-menu: 0px;
+  --r-op: 0px;
+
+  /* ---- Sombras (las de capa flotante --sombra-1 y --sombra-2 están en tokens.css) ---- */
+  --sombra-panel: none;
+  --sombra-tarjeta: none;
+  --sombra-boton: none;
+  --sombra-barra: none;
+
+  /* ---- Tipografía ---- */
+  --f-heroe: var(--f-titular);
+  --f-rotulo: var(--f-titular);
+  --f-boton: var(--f-titular);
+  --f-cifra: var(--f-texto);
+  --peso-texto: 400;
+  --peso-fuerte: 600;
+  --peso-titular: 600;
+  --peso-titular-alto: 700;
+  --rotulo-caja: uppercase;
+  --rotulo-espaciado: .08em;
+  --boton-caja: uppercase;
+  --boton-espaciado: .06em;
+  --heroe-espaciado: -.01em;
+
+  /* ---- Barras de dato ---- */
+  --barra-hueco: 2px;
+
+  /* ---- Disposición de la carcasa ---- */
+  --carcasa-margen: 0px;   /* aire entre la ventana y la carcasa (para dibujar un aparato alrededor) */
+  --carcasa-hueco: 0px;    /* separación entre menú, barras y contenido */
+  --vista-relleno: var(--e-pagina);
+  --alto-subbarra: var(--alto-pest);
+  --z-frente: 5;
+}
+
+/* ============ Opciones de disposición (las declara tema.json; las pone js/tema-arranque.js) ============ */
+
+/* densidad */
+html[data-densidad="compacta"] {
+  --t-3: 14px; --t-4: 16px; --t-4-l: 22px; --t-5: 20px; --t-5-l: 26px; --t-6: 28px; --t-6-l: 32px; --t-heroe: 44px;
+  --e-pagina: 16px; --e-rejilla: 12px; --e-panel: 12px; --rail-ancho: 64px;
+}
+@media (min-width: 1100px) {
+  html[data-densidad="amplia"] { --e-pagina: 32px; --e-rejilla: 20px; --e-panel: 20px; --rail-ancho: 80px; }
+}
+
+/* barras flotantes: menú y cabecera despegados del borde */
+html[data-barras="flotantes"] {
+  --carcasa-margen: var(--e-3);
+  --carcasa-hueco: var(--e-3);
+  --vista-relleno: 0px;
+  --r-menu: var(--r-panel);
+  --sombra-barra: var(--sombra-1);
+}
+
+/* ancho del contenido */
+html[data-ancho="centrado"] { --contenido-max: 1180px; }
+
+/* ============ Esquema claro: chips de tipo con relleno pastel y tinta oscura (contraste >= 7:1) ============ */
+html[data-esquema="claro"] {
+  --tipo-normal-relleno: #ECECE0; --tipo-normal-tinta: #3A3A31; --tipo-normal-borde: rgba(58, 58, 49, .4);
+  --tipo-fire-relleno: #FEDCD6; --tipo-fire-tinta: #522119; --tipo-fire-borde: rgba(82, 33, 25, .4);
+  --tipo-water-relleno: #D6E7FE; --tipo-water-tinta: #193152; --tipo-water-borde: rgba(25, 49, 82, .4);
+  --tipo-grass-relleno: #D7FAD2; --tipo-grass-tinta: #254C1F; --tipo-grass-borde: rgba(37, 76, 31, .4);
+  --tipo-electric-relleno: #FEF5CD; --tipo-electric-tinta: #524619; --tipo-electric-borde: rgba(82, 70, 25, .4);
+  --tipo-ice-relleno: #D0F5FC; --tipo-ice-tinta: #1D464F; --tipo-ice-borde: rgba(29, 70, 79, .4);
+  --tipo-fighting-relleno: #FEE0D2; --tipo-fighting-tinta: #512B1A; --tipo-fighting-borde: rgba(81, 43, 26, .4);
+  --tipo-poison-relleno: #F0DDFC; --tipo-poison-tinta: #3C1E4D; --tipo-poison-borde: rgba(60, 30, 77, .4);
+  --tipo-ground-relleno: #F7EAD4; --tipo-ground-tinta: #493B22; --tipo-ground-borde: rgba(73, 59, 34, .4);
+  --tipo-flying-relleno: #DCEAF4; --tipo-flying-tinta: #283843; --tipo-flying-borde: rgba(40, 56, 67, .4);
+  --tipo-psychic-relleno: #FED8E6; --tipo-psychic-tinta: #52192E; --tipo-psychic-borde: rgba(82, 25, 46, .4);
+  --tipo-bug-relleno: #F5FCD0; --tipo-bug-tinta: #464F1D; --tipo-bug-borde: rgba(70, 79, 29, .4);
+  --tipo-rock-relleno: #F1EEDB; --tipo-rock-tinta: #403E2B; --tipo-rock-borde: rgba(64, 62, 43, .4);
+  --tipo-ghost-relleno: #F5DFF5; --tipo-ghost-tinta: #432843; --tipo-ghost-borde: rgba(67, 40, 67, .4);
+  --tipo-dragon-relleno: #E1E2FF; --tipo-dragon-tinta: #191B52; --tipo-dragon-borde: rgba(25, 27, 82, .4);
+  --tipo-dark-relleno: #E9E6EF; --tipo-dark-tinta: #34313A; --tipo-dark-borde: rgba(52, 49, 58, .4);
+  --tipo-steel-relleno: #DDEBF0; --tipo-steel-tinta: #2C3B40; --tipo-steel-borde: rgba(44, 59, 64, .4);
+  --tipo-fairy-relleno: #FCD9F2; --tipo-fairy-tinta: #4F1D40; --tipo-fairy-borde: rgba(79, 29, 64, .4);
+}

@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.lobosnocturnos.chat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "DebilitadoMixin",
+    "VictoriaMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

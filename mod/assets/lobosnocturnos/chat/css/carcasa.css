@@ -1,0 +1,241 @@
+/* carcasa.css · menú (rail), cabecera, útiles, franja de conexión y área de contenido
+   (parte 02, apartado 4; aspecto de la parte 03, apartado 3.14). Solo tokens; ningún hex.
+   El marcado es único. La colocación la deciden los atributos de <html> que declara cada tema en su
+   tema.json (temas/CONTRATO.md):  data-menu = lateral | superior   ·   data-barras = pegadas | flotantes
+   data-rotulos = si | no   ·   data-densidad y data-ancho (css/tokens-tema.css). */
+
+.carcasa {
+  position: relative; z-index: 1;
+  display: grid; height: 100vh; height: 100dvh; min-height: 0; padding: var(--carcasa-margen); /* dvh: en el móvil, sin la barra del navegador */
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "rail cabecera utiles" "rail franja franja" "rail vista vista";
+}
+
+/* ---------- Menú (rail) ---------- */
+.rail {
+  grid-area: rail; display: flex; flex-direction: column; align-items: stretch; min-height: 0;
+  width: var(--rail-ancho); margin-right: var(--carcasa-hueco);
+  background: var(--fondo-menu); border: 0 solid var(--c-linea-menu); border-right-width: var(--borde-ancho);
+}
+/* menú al lado en una ventana baja (móvil apaisado, 360 px de alto): se desplaza en vez de cortar Perfil y Ajustes.
+   Solo ahí: el recorte quitaría el brillo que algunos temas ponen a la marca de la opción activa. */
+@media (max-height: 580px) {
+  html:not([data-menu="superior"]) .rail { overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+  html:not([data-menu="superior"]) .rail::-webkit-scrollbar { width: 0; }
+}
+.rail__emblema { flex: none; display: flex; align-items: center; justify-content: center; height: var(--alto-rail); }
+.rail__emblema > img { width: 40px; height: 40px; }
+.rail__emblema:focus-visible, .rail__op:focus-visible { outline-offset: -3px; }
+.rail__lista { display: flex; flex-direction: column; }
+.rail__hueco { flex: 1; min-height: var(--e-2); min-width: var(--e-2); }
+.rail__op {
+  position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1);
+  height: var(--alto-rail); color: var(--c-menu-texto); border-radius: var(--r-op);
+  transition: background-color var(--m-rapido) var(--m-salida), color var(--m-rapido) var(--m-salida);
+}
+.rail__op:hover { background: var(--c-sup-2); color: var(--c-menu-activo); }
+.rail__op:active { background: var(--c-sup-3); }
+.rail__op::before {
+  content: ""; position: absolute; left: 0; top: var(--e-2); bottom: var(--e-2); width: 2px; background: var(--c-menu-marca);
+  transform: scaleY(0); transition: transform var(--m-rapido) var(--m-salida);
+}
+.rail__op[aria-current="page"] { color: var(--c-menu-activo); background: var(--fondo-op-activa); }
+.rail__op[aria-current="page"]::before { transform: scaleY(1); }
+.rail__op[data-disponible="no"] { color: var(--c-texto-3); }
+.rail__icono { position: relative; display: flex; }
+.rail__icono > .contador { position: absolute; left: 14px; top: -7px; box-shadow: 0 0 0 2px var(--c-sup-1); }
+.rail__pie { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--e-1); padding-bottom: var(--e-1); }
+.rail__pie > .rail__op { align-self: stretch; }
+.rail__afk { flex-direction: column; gap: 0; height: 40px; width: 48px; }
+.rail__afk > .rail__tiempo { font-family: var(--f-cifra); font-weight: var(--peso-fuerte); font-size: var(--t-1); line-height: 1; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
+.rail__afk[aria-pressed="false"] > .rail__tiempo { display: none; }
+
+/* rótulos del menú ocultos (siguen ahí para el lector de pantalla) */
+html[data-rotulos="no"] .rail__op > .rail__rotulo {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cabecera (atrás, título y pestañas del destino) ---------- */
+.cabecera {
+  grid-area: cabecera; display: flex; align-items: center; gap: var(--e-3); min-width: 0; height: var(--alto-barra);
+  padding: 0 var(--e-3) 0 var(--e-pagina); margin-bottom: var(--carcasa-hueco);
+  background: var(--fondo-barra); border: 0 solid var(--c-linea-menu); border-bottom-width: var(--borde-ancho);
+}
+.cabecera__atras { margin-left: calc(var(--e-2) * -1); margin-right: calc(var(--e-2) * -1); }
+.cabecera__titulo { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* a 320 px no se mete bajo los útiles */
+.cabecera__pest { flex: 1; align-self: stretch; box-shadow: none; }
+.cabecera__pest > .pest__op { height: auto; }
+
+/* ---------- Útiles (buscador, saldo, avisos, cerrar) ---------- */
+.utiles {
+  grid-area: utiles; display: flex; align-items: center; gap: var(--e-1); height: var(--alto-barra);
+  padding: 0 var(--e-3) 0 0; margin-bottom: var(--carcasa-hueco);
+  background: var(--fondo-barra); border: 0 solid var(--c-linea-menu); border-bottom-width: var(--borde-ancho);
+}
+.cabecera__lado { flex: none; display: flex; align-items: center; gap: var(--e-1); }
+.cabecera__buscar { width: 220px; margin-right: var(--e-2); }
+.cabecera__buscar-boton { display: none; }
+.cabecera__saldo {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--e-2); margin-right: var(--e-1);
+  color: var(--c-moneda); border-radius: var(--r-boton-plano); transition: background-color var(--m-rapido) var(--m-salida);
+}
+.cabecera__saldo:hover { background: var(--c-sup-1); }
+.cabecera__saldo:focus-visible { outline-offset: -2px; }
+.cabecera__saldo > .cifra { font-size: var(--t-4); line-height: 1; }
+.cabecera__saldo { position: relative; }
+/* Momento 1 (03-B14): destello ámbar de 1 px bajo la cifra al recibir un abono, una vez. */
+.cabecera__saldo::after {
+  content: ""; position: absolute; left: var(--e-2); right: var(--e-2); bottom: 3px; height: 1px;
+  background: var(--c-moneda); opacity: 0; transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+.cabecera__saldo--abono::after { animation: saldo-destello var(--m-lento) var(--m-salida); }
+@keyframes saldo-destello { 0% { opacity: 1; transform: scaleX(0); } 70% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+.cabecera__campana { position: relative; }
+/* la cara del jugador en la barra: solo si el Taller lo pide (css/personalizar.css, «Cara del jugador») */
+.cabecera__cara { display: none; }
+.cabecera__campana > .contador { position: absolute; right: -2px; top: -2px; box-shadow: 0 0 0 2px var(--c-fondo); }
+
+@media (max-width: 1099px) {
+  .cabecera__buscar { display: none; }
+  .cabecera__buscar-boton { display: inline-flex; }
+  .cabecera__saldo > .ico { display: none; }
+  .cabecera__pest > .pest__op { padding: 0 var(--e-2); }
+}
+
+/* ---------- Franja de conexión ---------- */
+.franja {
+  grid-area: franja; display: flex; align-items: center; gap: var(--e-2); height: 28px;
+  padding: 0 var(--e-3) 0 var(--e-pagina); margin-bottom: var(--carcasa-hueco);
+  background: var(--c-sup-2); color: var(--c-texto);
+  font-size: var(--t-2); line-height: var(--t-2-l);
+}
+.franja > .ico { color: var(--c-texto-2); }
+.franja__texto { flex: 1; min-width: 0; }
+.franja .btn { height: 24px; }
+
+/* ---------- Área de contenido ---------- */
+.vista { grid-area: vista; min-width: 0; min-height: 0; overflow: auto; padding: var(--vista-relleno); }
+.vista:focus { outline: none; }  /* sustituto: recibe el foco solo por programa al cambiar de ruta; no es un control */
+.vista > * { max-width: var(--contenido-max); margin-left: auto; margin-right: auto; }
+
+/* ---------- Panel de avisos (campana) ---------- */
+.avisos { position: fixed; z-index: var(--z-menu); top: calc(var(--carcasa-margen) + var(--alto-barra) + var(--e-1)); right: calc(var(--carcasa-margen) + var(--e-3)); width: 360px; max-width: calc(100vw - var(--e-6)); }
+.avisos .panel__contenido { min-height: 220px; }
+
+/* ============ data-menu="superior": el menú pasa a una barra horizontal arriba ============
+   Fila 1: menú + útiles. Fila 2 (subbarra): atrás, título y pestañas; solo existe si el destino tiene
+   pestañas o es un detalle (.carcasa[data-subbarra="si"]). */
+html[data-menu="superior"] .carcasa {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas: "rail utiles" "cabecera cabecera" "franja franja" "vista vista";
+}
+html[data-menu="superior"] .rail {
+  flex-direction: row; align-items: stretch; width: auto; height: var(--alto-barra); min-width: 0; margin-right: 0;
+  margin-bottom: var(--carcasa-hueco); border-right-width: 0; border-bottom-width: var(--borde-ancho);
+}
+html[data-menu="superior"] .rail__emblema { height: auto; width: var(--alto-rail); }
+html[data-menu="superior"] .rail__emblema > img { width: 32px; height: 32px; }
+html[data-menu="superior"] .rail__lista { flex-direction: row; min-width: 0; }
+html[data-menu="superior"] .rail__op { flex-direction: row; gap: var(--e-2); height: auto; padding: 0 var(--e-3); }
+html[data-menu="superior"] .rail__op::before {
+  left: var(--e-3); right: var(--e-3); top: auto; bottom: 0; width: auto; height: 2px;
+  transform: scaleX(0);
+}
+html[data-menu="superior"] .rail__op[aria-current="page"]::before { transform: scaleX(1); }
+html[data-menu="superior"] .rail__pie { flex-direction: row; padding: 0 var(--e-1) 0 0; }
+html[data-menu="superior"] .rail__pie > .rail__op { padding: 0 var(--e-2); }
+html[data-menu="superior"] .rail__pie > .rail__op > .rail__rotulo {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+html[data-menu="superior"] .utiles { background: var(--fondo-menu); }
+html[data-menu="superior"] .cabecera { height: var(--alto-subbarra); }
+html[data-menu="superior"] .carcasa[data-subbarra="no"] .cabecera {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; border: 0; overflow: hidden; clip-path: inset(50%);
+}
+@media (max-width: 1099px) {
+  html[data-menu="superior"] .rail__op { padding: 0 var(--e-2); gap: 6px; }
+  html[data-menu="superior"] .rail__emblema { width: 48px; }
+}
+
+/* ============ data-barras="flotantes": menú y barras despegados, con radio y sombra ============ */
+html[data-barras="flotantes"] .rail { border-width: var(--borde-ancho); border-radius: var(--r-menu); box-shadow: var(--sombra-barra); }
+html[data-barras="flotantes"] .cabecera {
+  border-width: var(--borde-ancho) 0 var(--borde-ancho) var(--borde-ancho);
+  border-radius: var(--r-menu) 0 0 var(--r-menu); padding-left: var(--e-4); box-shadow: var(--sombra-barra);
+  clip-path: inset(-48px 0 -48px -48px); /* la sombra no cae sobre la pieza vecina */
+}
+html[data-barras="flotantes"] .utiles {
+  border-width: var(--borde-ancho) var(--borde-ancho) var(--borde-ancho) 0;
+  border-radius: 0 var(--r-menu) var(--r-menu) 0; box-shadow: var(--sombra-barra);
+  clip-path: inset(-48px -48px -48px 0); margin-left: -1px; padding-left: 1px; /* solapa 1 px: sin rendija entre las dos piezas */
+}
+html[data-barras="flotantes"] .franja { border-radius: var(--r-menu); }
+html[data-barras="flotantes"][data-menu="superior"] .rail {
+  border-width: var(--borde-ancho) 0 var(--borde-ancho) var(--borde-ancho); border-radius: var(--r-menu) 0 0 var(--r-menu);
+  clip-path: inset(-48px 0 -48px -48px);
+}
+html[data-barras="flotantes"][data-menu="superior"] .cabecera {
+  border-width: 0; border-radius: 0; background: none; box-shadow: none; padding-left: var(--e-1); clip-path: none;
+}
+
+/* Buscador global (bloque 13, js/buscador.js): paleta en capa, Ctrl+K o «/» */
+.buscador__fondo { background: var(--c-velo); }
+.buscador { position: fixed; left: 50%; top: 12vh; transform: translateX(-50%); width: min(640px, calc(100vw - var(--e-6)));
+  max-height: 72vh; display: flex; flex-direction: column; background: var(--c-sup-1); border-radius: var(--r-2);
+  box-shadow: var(--sombra-2); overflow: hidden; }
+.buscador__campo { margin: var(--e-3); }
+.buscador__entrada { font-size: 1.05rem; }
+.buscador__res { overflow-y: auto; padding: 0 var(--e-2) var(--e-2); }
+.buscador__grupo { margin: var(--e-3) var(--e-3) var(--e-1); text-transform: uppercase; letter-spacing: .06em; }
+.buscador__op { display: flex; align-items: center; gap: var(--e-3); min-height: 44px; padding: 0 var(--e-3); color: var(--c-texto);
+  text-decoration: none; border-radius: var(--r-1); }
+.buscador__op[aria-selected="true"] { background: var(--c-seleccion-suave); }
+.buscador__glifo { display: inline-flex; width: 24px; justify-content: center; color: var(--c-texto-2); flex: none; }
+.buscador__n { flex: 1; min-width: 0; }
+.buscador__clase { flex: none; }
+.buscador__punto { width: 10px; height: 10px; border-radius: 50%; background: var(--c-texto-3); }
+.buscador__punto--en { background: var(--c-ok); }
+.buscador__vacio { padding: var(--e-3) var(--e-4); margin: 0; }
+.buscador__pie { margin: 0; padding: var(--e-2) var(--e-4); box-shadow: inset 0 1px 0 var(--c-separador); }
+.buscador__pie kbd { font: inherit; padding: 0 4px; border-radius: var(--r-1); background: var(--c-sup-2); }
+
+/* Tutorial de la app (js/primer-uso.js, 2-dic-2026): zona resaltada con borde dorado que late y tarjeta al lado */
+.guia { position: fixed; inset: 0; z-index: var(--z-menu); }
+.guia--sin-zona { background: var(--c-velo); }
+.guia__hueco { position: fixed; border-radius: var(--r-2); box-shadow: 0 0 0 200vmax var(--c-velo); pointer-events: none;
+  outline: 2px solid var(--c-rareza-legendario); outline-offset: 0; }
+.guia__tarjeta { position: fixed; left: 0; top: 0; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto;
+  background: var(--c-sup-1); border-radius: var(--r-2); box-shadow: var(--sombra-2); padding: var(--e-4);
+  display: flex; flex-direction: column; gap: var(--e-3); outline: none; }
+.guia__cuerpo { display: flex; flex-direction: column; gap: var(--e-2); }
+.guia__cuerpo > * { margin: 0; }
+.guia__cab { display: flex; align-items: center; gap: var(--e-2); }
+.guia__cab h2 { margin: 0; flex: 1; }
+.guia__icono { display: inline-flex; width: 36px; height: 36px; flex: none; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--c-seleccion-suave); color: var(--c-seleccion); }
+.guia__paso { flex: none; }
+.guia__puntos { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.guia__puntos li::marker { color: var(--c-rareza-legendario); }
+.bienvenida__puntos { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+.bienvenida__punto { width: 8px; height: 8px; border-radius: 50%; background: var(--c-sup-3); }
+.bienvenida__punto--si { background: var(--c-seleccion); width: 22px; border-radius: var(--r-pildora); }
+.bienvenida__pie { display: flex; align-items: center; gap: var(--e-2); flex-wrap: wrap; }
+.bienvenida__hueco { flex: 1; }
+.inicio__tutorial { margin-left: var(--e-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .bienvenida__punto { transition: width .2s, background .2s; }
+  .guia__hueco { animation: guia-latido 1.4s ease-in-out infinite; transition: left .25s, top .25s, width .25s, height .25s; }
+  .guia__tarjeta { transition: transform .25s; }
+}
+@keyframes guia-latido { 50% { outline-color: transparent; outline-offset: 3px; } }
+
+/* Campana: cara del jugador con el icono del tipo en la esquina (29-nov-2026). */
+.avisos__cara { position: relative; flex: none; display: inline-flex; width: 24px; height: 24px; }
+.avisos__tipo { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--c-sup-2); color: var(--c-texto-2); box-shadow: 0 0 0 2px var(--c-sup-1); }
+
+/* 29-nov-2026: en el menú lateral ningún rótulo se corta («FUNCIONES» con mayúsculas espaciadas no cabía en
+   algunos temas). :not(#_r) gana al espaciado de cada tema; el Taller (personalizar.css) va después y sigue mandando. */
+html[data-menu="lateral"] .rail__op > .rail__rotulo:not(#_r) { max-width: 100%; letter-spacing: 0; font-size: min(var(--t-1), 11px); white-space: nowrap; overflow: hidden; text-overflow: clip; }

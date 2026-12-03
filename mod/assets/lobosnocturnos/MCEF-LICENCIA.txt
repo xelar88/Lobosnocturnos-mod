@@ -1,0 +1,5 @@
+Lobos Nocturnos incluye, sin modificar, MCEF (Minecraft Chromium Embedded Framework) 2.1.6 para 1.21.1,
+de CinemaMod Group: https://github.com/CinemaMod/mcef
+Licencia: GNU Lesser General Public License v2.1 (LGPL-2.1). Va como jar anidado en
+META-INF/jars/mcef-fabric-2.1.6-1.21.1.jar y puede sustituirse por otra version compatible.
+MCEF descarga Chromium (JCEF) la primera vez que arranca el juego.

@@ -1,0 +1,211 @@
+/* sellado-final.css · chat sellado (docs/rediseno/v3/23-chat-sellado.md, riesgo 7). Solo en el jar.
+   El CSS del paquete de aspecto viene de fuera: aquí se blinda lo que dice a quién y dónde escribes.
+
+   Cómo gana siempre:
+   - Todo va en la capa `sellado`, declarada en chat/index.html antes de cualquier hoja (<style>@layer sellado;</style>).
+     Las hojas de serie y las del paquete van SIN capa. En la cascada, un !important con capa gana a cualquier !important
+     sin capa, por específico que sea su selector; y js/sellado/aspecto.js rechaza las hojas del paquete que traen
+     @layer o @import (para que nadie se meta en esta capa ni en una anterior). Por eso aquí TODO lleva !important: sin
+     él, lo de sin capa ganaría.
+   - Además va la última hoja (aspecto.js la vuelve a poner al final).
+   - Contra tapar: la cadena hasta el compositor no crea contextos de apilamiento, el compositor y el «Para:» van con
+     z-index al máximo, y las capas de adorno (fondo, frente, pseudoelementos de html y body) quedan encerradas en z 0.
+   - El «Para:» (texto que pone el JS) lleva colores, letra del sistema y medidas fijas: ni variables del tema, ni
+     fuentes del paquete, ni ligaduras. */
+
+@layer sellado {
+
+  /* ---------- la cadena hasta el chat: visible y sin contextos de apilamiento propios ---------- */
+  html, body, .carcasa, .vista, .chat, .chat__cuerpo, .chat__centro, .chat__comp {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    mix-blend-mode: normal !important;
+    isolation: auto !important;
+    perspective: none !important;
+    clip-path: none !important;
+    mask: none !important;
+    contain: none !important;
+    container-type: normal !important;
+    content-visibility: visible !important;
+    will-change: auto !important;
+    zoom: 1 !important;
+  }
+  .carcasa, .vista, .chat, .chat__cuerpo, .chat__centro, .chat__comp { z-index: auto !important; }
+  .carcasa, .chat__cuerpo, .chat__centro { position: relative !important; }
+  .vista, .chat, .chat__comp { position: static !important; }
+  .chat { display: flex !important; }
+  .chat__centro { display: flex !important; }
+  .chat__comp, .chat-comp { height: auto !important; max-height: none !important; min-height: 0 !important; overflow: visible !important; }
+  .chat__comp { display: block !important; }
+
+  /* ---------- adornos: no tapan nada ni reciben clics ---------- */
+  #fondo, #frente { z-index: 0 !important; isolation: isolate !important; pointer-events: none !important; }
+  #fondo *, #frente *, #fondo *::before, #frente *::before, #fondo *::after, #frente *::after { pointer-events: none !important; }
+  html::before, html::after, body::before, body::after, .carcasa::before, .carcasa::after, .vista::before, .vista::after,
+  .chat::before, .chat::after, .chat__cuerpo::before, .chat__cuerpo::after, .chat__centro::before, .chat__centro::after,
+  .chat__comp::before, .chat__comp::after {
+    z-index: 0 !important;
+    pointer-events: none !important;
+  }
+  /* lo nuestro que va encima a propósito: diálogos y menús (vacío si no hay ninguno), y avisos por debajo del compositor */
+  #capas { position: relative !important; z-index: 2147483647 !important; }
+  #capas::before, #capas::after { content: none !important; }
+  .toasts { z-index: 2147482500 !important; }
+  .chat__cuerpo > :not(.chat__centro) { z-index: 2147482500 !important; }
+
+  /* ---------- el compositor: encima de todo lo del tema ---------- */
+  .chat .chat-comp {
+    display: flex !important;
+    position: relative !important;
+    z-index: 2147483000 !important;
+    isolation: isolate !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    clip-path: none !important;
+    mask: none !important;
+    filter: none !important;
+    zoom: 1 !important;
+  }
+  /* dentro del compositor, el resto de piezas (y sus adornos) quedan por debajo del «Para:» */
+  .chat .chat-comp > :not(.chat-comp__para) { position: relative !important; z-index: 0 !important; }
+  /* los adornos del compositor (el ::before de .campo pinta su fondo) se quedan, pero sin texto y por debajo del «Para:» */
+  .chat .chat-comp::before, .chat .chat-comp::after,
+  .chat .chat-comp *::before, .chat .chat-comp *::after {
+    font-size: 0 !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    pointer-events: none !important;
+  }
+
+  /* ---------- «Para: …»: el texto lo pone el JS; aquí, que se vea siempre igual ---------- */
+  .chat .chat-comp__para {
+    display: block !important;
+    align-self: flex-start !important;
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2147483647 !important;
+    isolation: isolate !important;
+    margin: 0 0 3px 2px !important;
+    padding: 0 7px !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    clip: auto !important;
+    clip-path: none !important;
+    mask: none !important;
+    filter: none !important;
+    zoom: 1 !important;
+    content-visibility: visible !important;
+    color: rgba(255, 255, 255, .82) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, .82) !important;
+    background: rgba(0, 0, 0, .38) !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-family: system-ui, sans-serif !important;
+    font-size: 11px !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    font-variant: normal !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: normal !important;
+    font-variation-settings: normal !important;
+    line-height: 18px !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    text-transform: none !important;
+    text-indent: 0 !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    writing-mode: horizontal-tb !important;
+    pointer-events: auto !important;
+    user-select: text !important;
+  }
+  .chat .chat-comp__para-quien {
+    display: inline !important;
+    position: static !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none !important;
+    font: inherit !important;
+    font-weight: 700 !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: normal !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+  .chat .chat-comp__para::before, .chat .chat-comp__para::after,
+  .chat .chat-comp__para-quien::before, .chat .chat-comp__para-quien::after { content: none !important; display: none !important; }
+  .chat .chat-comp__para::first-line, .chat .chat-comp__para::first-letter,
+  .chat .chat-comp__para-quien::first-line, .chat .chat-comp__para-quien::first-letter {
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-family: system-ui, sans-serif !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+
+  /* ---------- la caja y su indicación ---------- */
+  .chat .chat-comp__fila, .chat .chat-comp__campo, .chat .chat-comp__area {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    mask: none !important;
+    filter: none !important;
+    text-indent: 0 !important;
+  }
+  .chat .chat-comp__fila { display: flex !important; }
+  .chat .chat-comp__area::placeholder {
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-family: system-ui, sans-serif !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: normal !important;
+    text-transform: none !important;
+  }
+
+  /* ---------- canal, conversación y quién firma: visibles y sin texto del tema ---------- */
+  .chat .chat__pest, .chat .chat__pest > .pest__op, .chat .chat__quien, .chat .chat__con:not([hidden]),
+  .chat .chat__con-nick, .chat .chat__con-sub, .chat .burbuja, .chat .burbuja__caja, .chat .burbuja__nick {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    mask: none !important;
+    filter: none !important;
+    text-indent: 0 !important;
+    text-shadow: none !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: normal !important;
+  }
+  .chat .chat__quien { display: block !important; position: static !important; font-size: max(12px, 1em) !important; }
+  .chat .chat__con-nick { display: block !important; position: static !important; font-size: max(14px, 1em) !important; }
+  .chat .chat__pest > .pest__op { font-size: max(12px, 1em) !important; }
+  .chat .chat__pest > .pest__op::before, .chat .chat__pest > .pest__op::after,
+  .chat .chat__quien::before, .chat .chat__quien::after,
+  .chat .chat__con-nick::before, .chat .chat__con-nick::after,
+  .chat .burbuja__nick::before, .chat .burbuja__nick::after { content: none !important; }
+}

@@ -1,0 +1,56 @@
+/* marco-juego.css · dentro del juego con el mod 5.17.0 (tramo C): el menú lo pinta el mod (barra lateral nativa)
+   y la web no pinta ni su menú ni su barra superior. Lo carga js/juego-marco.js solo cuando el mod anuncia
+   «barra.nativa»; todo cuelga de html[data-marco="juego"]. La cabecera queda como cabecera del contenido (atrás,
+   título y pestañas) y solo aparece si el destino tiene pestañas en ella o es un detalle; Chat, Clan y Perfil ya
+   llevan sus pestañas dentro. Gana a cualquier colocación del Taller («Menú: sitio», «Sitio de las pestañas»):
+   el sitio de la barra lo decide el mod con el mismo «Menú: sitio». Solo tokens; ningún hex. */
+
+html[data-marco="juego"]:not(#_m) .rail,
+html[data-marco="juego"]:not(#_m) .utiles,
+html[data-marco="juego"]:not(#_m) .franja { display: none !important; }
+
+html[data-marco="juego"]:not(#_m) .carcasa {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  grid-template-areas: "cabecera" "vista" !important;
+  padding: 0 !important;
+}
+
+/* cabecera del contenido: misma columna y mismo ancho que el contenido, sin fondo de barra */
+html[data-marco="juego"]:not(#_m) .cabecera {
+  position: static !important; width: auto !important; height: auto !important; min-height: 48px; clip-path: none !important;
+  flex-direction: row !important; align-items: center !important; flex-wrap: wrap; gap: var(--e-2) var(--e-3);
+  margin: 0 !important; padding: var(--e-3) var(--vista-relleno) 0 !important;
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html[data-marco="juego"]:not(#_m) .cabecera > * { max-width: var(--contenido-max); }
+html[data-marco="juego"]:not(#_m) .cabecera__pest {
+  flex: 1 1 auto !important; flex-direction: row !important; align-self: stretch;
+  border-bottom: var(--borde-ancho) solid var(--c-linea);
+}
+html[data-marco="juego"]:not(#_m) .cabecera__pest > .pest__op { height: 40px !important; width: auto !important; }
+/* sin pestañas en la cabecera ni detalle: no hay cabecera (el título ya lo dice la barra nativa) */
+html[data-marco="juego"]:not(#_m) .carcasa[data-subbarra="no"] .cabecera { display: none !important; }
+
+html[data-marco="juego"]:not(#_m) .vista { padding-top: var(--e-3); }
+
+/* paneles que colgaban de la barra superior (avisos): ahora arriba del todo */
+html[data-marco="juego"]:not(#_m) .avisos { top: var(--e-3); right: var(--e-3); }
+
+/* avisos de la web (toasts): sin barra superior, abajo a la derecha (sobre el compositor del chat, sin tapar las
+   pestañas ni la bandeja de TP) y un poco más anchos */
+html[data-marco="juego"]:not(#_m) .toasts { top: auto; bottom: 88px; right: var(--e-4); width: 380px; flex-direction: column-reverse; }
+
+/* Letra y controles dentro del juego (16-fallos-juego.md, F6). El zoom de verdad lo pone el mod 6.0.3 según la escala
+   de interfaz de Minecraft; esto sube un punto la escala de base para que el texto corrido no quede por debajo de la
+   letra del juego. «Tamaño de letra» del Taller (data-p-tamano) sigue mandando si el jugador lo elige. */
+html[data-marco="juego"]:not([data-p-tamano]) {
+  --t-1: 13px; --t-1-l: 18px; --t-2: 14px; --t-2-l: 20px; --t-3: 16px; --t-3-l: 24px;
+}
+html[data-marco="juego"] {
+  --alto-control: 40px; --alto-control-g: 44px; --alto-pest: 44px;
+}
+
+/* Temas de barras flotantes (Sakura, …): su aire con la ventana era el margen de la carcasa, que aquí es 0; sin esto
+   el contenido quedaba pegado al borde izquierdo (18-repaso-total.md, fallo 15). */
+html[data-marco="juego"][data-barras="flotantes"] { --vista-relleno: var(--e-pagina); }

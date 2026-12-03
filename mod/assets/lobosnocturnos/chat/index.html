@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-marco="juego" data-tema="noche" data-esquema="oscuro" data-menu="lateral" data-barras="pegadas" data-densidad="normal" data-rotulos="si" data-ancho="fluido" data-destino="chat">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <!-- Riesgo 7: la capa del blindaje (css/sellado-final.css) se declara antes que ninguna hoja. Las demás van sin capa:
+       un !important con capa gana a cualquier !important sin capa. -->
+  <style>@layer sellado;</style>
+  <title>Chat · Lobos Nocturnos</title>
+  <!-- Chat sellado (docs/rediseno/v3/23-chat-sellado.md). Generado por servidor-medios/sellar-chat.py: no se edita a mano. -->
+  <script src="js/sellado/marca.js"></script>
+  <link rel="preload" href="fuentes/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css" data-hoja-serie>
+  <link rel="stylesheet" href="css/tokens-tema.css" data-hoja-serie>
+  <link rel="stylesheet" href="css/base.css" data-hoja-serie>
+  <link rel="stylesheet" href="css/componentes.css" data-hoja-serie>
+  <link rel="stylesheet" href="css/carcasa.css" data-hoja-serie>
+  <link rel="stylesheet" href="css/vistas/chat.css" data-hoja-serie>
+  <link rel="stylesheet" href="temas/noche/tema.css" data-hoja-serie>
+  <link rel="stylesheet" href="css/marco-juego.css" data-hoja-serie>
+  <link rel="stylesheet" href="css/vistas/funciones.css" data-hoja-serie data-hoja-vista="css/vistas/funciones.css">
+  <link rel="stylesheet" href="css/sellado-final.css" data-hoja-final>
+  <script type="module" src="js/sellado/carcasa.js"></script>
+</head>
+<body>
+  <div class="fondo" id="fondo" aria-hidden="true"><i class="deco deco-1"></i><i class="deco deco-2"></i><i class="deco deco-3"></i><i class="deco deco-4"></i></div>
+  <div class="carcasa" id="carcasa" data-subbarra="no">
+    <nav class="rail" id="rail" aria-label="Menú del clan"></nav>
+    <header class="cabecera" id="cabecera"></header>
+    <div class="utiles" id="utiles"></div>
+    <div class="franja" id="franja" role="status" hidden></div>
+    <main class="vista" id="vista" tabindex="-1"></main>
+  </div>
+  <div id="capas"></div>
+  <div class="toasts" id="toasts"></div>
+  <div class="frente" id="frente" aria-hidden="true"><i class="deco deco-5"></i><i class="deco deco-6"></i></div>
+</body>
+</html>

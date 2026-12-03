@@ -1,0 +1,1363 @@
+{
+ "fuente": "herramientas/emojis.py (tabla EMOJIS del mod y su atlas)",
+ "lado": 48,
+ "cols": 16,
+ "filas": 10,
+ "hoja": "arte/emojis/atlas.webp",
+ "licencia": "Emojis: Twemoji (https://github.com/jdecked/twemoji), (c) Twitter/X y colaboradores, CC-BY 4.0.\nPoke Ball dibujada para el mod.",
+ "emojis": [
+  {
+   "id": ":smile:",
+   "atajos": [
+    ":smile:",
+    ":-)",
+    ":)"
+   ],
+   "grupo": "emoji",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": ":grin:",
+   "atajos": [
+    ":grin:",
+    ":D"
+   ],
+   "grupo": "emoji",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "id": ":laugh:",
+   "atajos": [
+    ":laugh:",
+    "xD",
+    "XD"
+   ],
+   "grupo": "emoji",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": ":joy:",
+   "atajos": [
+    ":joy:"
+   ],
+   "grupo": "emoji",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "id": ":lol:",
+   "atajos": [
+    ":lol:"
+   ],
+   "grupo": "emoji",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": ":wink:",
+   "atajos": [
+    ":wink:",
+    ";-)",
+    ";)"
+   ],
+   "grupo": "emoji",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "id": ":tongue:",
+   "atajos": [
+    ":tongue:",
+    ":P",
+    ":p"
+   ],
+   "grupo": "emoji",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": ":sad:",
+   "atajos": [
+    ":sad:",
+    ":-(",
+    ":("
+   ],
+   "grupo": "emoji",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "id": ":cry:",
+   "atajos": [
+    ":cry:",
+    ":'("
+   ],
+   "grupo": "emoji",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": ":sob:",
+   "atajos": [
+    ":sob:"
+   ],
+   "grupo": "emoji",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "id": ":wow:",
+   "atajos": [
+    ":wow:",
+    ":o",
+    ":O"
+   ],
+   "grupo": "emoji",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": ":meh:",
+   "atajos": [
+    ":meh:",
+    ":|"
+   ],
+   "grupo": "emoji",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "id": ":sweat:",
+   "atajos": [
+    ":sweat:"
+   ],
+   "grupo": "emoji",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": ":angry:",
+   "atajos": [
+    ":angry:"
+   ],
+   "grupo": "emoji",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "id": ":rage:",
+   "atajos": [
+    ":rage:"
+   ],
+   "grupo": "emoji",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": ":cool:",
+   "atajos": [
+    ":cool:",
+    "B)"
+   ],
+   "grupo": "emoji",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "id": ":love:",
+   "atajos": [
+    ":love:"
+   ],
+   "grupo": "emoji",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "id": ":kiss:",
+   "atajos": [
+    ":kiss:"
+   ],
+   "grupo": "emoji",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": ":hug:",
+   "atajos": [
+    ":hug:"
+   ],
+   "grupo": "emoji",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "id": ":think:",
+   "atajos": [
+    ":think:"
+   ],
+   "grupo": "emoji",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": ":sus:",
+   "atajos": [
+    ":sus:"
+   ],
+   "grupo": "emoji",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "id": ":shh:",
+   "atajos": [
+    ":shh:"
+   ],
+   "grupo": "emoji",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "id": ":zzz:",
+   "atajos": [
+    ":zzz:",
+    ":sleep:"
+   ],
+   "grupo": "emoji",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "id": ":clown:",
+   "atajos": [
+    ":clown:"
+   ],
+   "grupo": "emoji",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": ":skull:",
+   "atajos": [
+    ":skull:"
+   ],
+   "grupo": "emoji",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "id": ":eyes:",
+   "atajos": [
+    ":eyes:"
+   ],
+   "grupo": "emoji",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": ":+1:",
+   "atajos": [
+    ":+1:",
+    ":like:"
+   ],
+   "grupo": "emoji",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "id": ":-1:",
+   "atajos": [
+    ":-1:",
+    ":dislike:"
+   ],
+   "grupo": "emoji",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": ":ok:",
+   "atajos": [
+    ":ok:"
+   ],
+   "grupo": "emoji",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "id": ":clap:",
+   "atajos": [
+    ":clap:"
+   ],
+   "grupo": "emoji",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": ":pray:",
+   "atajos": [
+    ":pray:"
+   ],
+   "grupo": "emoji",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "id": ":muscle:",
+   "atajos": [
+    ":muscle:"
+   ],
+   "grupo": "emoji",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": ":wave:",
+   "atajos": [
+    ":wave:"
+   ],
+   "grupo": "emoji",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "id": ":heart:",
+   "atajos": [
+    ":heart:",
+    "<3"
+   ],
+   "grupo": "emoji",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "id": ":broken:",
+   "atajos": [
+    ":broken:",
+    "</3"
+   ],
+   "grupo": "emoji",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": ":100:",
+   "atajos": [
+    ":100:"
+   ],
+   "grupo": "emoji",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "id": ":fire:",
+   "atajos": [
+    ":fire:"
+   ],
+   "grupo": "emoji",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": ":star:",
+   "atajos": [
+    ":star:"
+   ],
+   "grupo": "emoji",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "id": ":sparkles:",
+   "atajos": [
+    ":sparkles:"
+   ],
+   "grupo": "emoji",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": ":zap:",
+   "atajos": [
+    ":zap:"
+   ],
+   "grupo": "emoji",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "id": ":tada:",
+   "atajos": [
+    ":tada:",
+    ":party:"
+   ],
+   "grupo": "emoji",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": ":gift:",
+   "atajos": [
+    ":gift:"
+   ],
+   "grupo": "emoji",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "id": ":money:",
+   "atajos": [
+    ":money:"
+   ],
+   "grupo": "emoji",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": ":gem:",
+   "atajos": [
+    ":gem:"
+   ],
+   "grupo": "emoji",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "id": ":crown:",
+   "atajos": [
+    ":crown:"
+   ],
+   "grupo": "emoji",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": ":trophy:",
+   "atajos": [
+    ":trophy:"
+   ],
+   "grupo": "emoji",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "id": ":yes:",
+   "atajos": [
+    ":yes:",
+    ":check:"
+   ],
+   "grupo": "emoji",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": ":x:",
+   "atajos": [
+    ":x:",
+    ":no:"
+   ],
+   "grupo": "emoji",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "id": ":warn:",
+   "atajos": [
+    ":warn:"
+   ],
+   "grupo": "emoji",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "id": ":question:",
+   "atajos": [
+    ":question:"
+   ],
+   "grupo": "emoji",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": ":sun:",
+   "atajos": [
+    ":sun:"
+   ],
+   "grupo": "emoji",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "id": ":moon:",
+   "atajos": [
+    ":moon:"
+   ],
+   "grupo": "emoji",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": ":wolf:",
+   "atajos": [
+    ":wolf:"
+   ],
+   "grupo": "emoji",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "id": ":dragon:",
+   "atajos": [
+    ":dragon:"
+   ],
+   "grupo": "emoji",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": ":egg:",
+   "atajos": [
+    ":egg:"
+   ],
+   "grupo": "emoji",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "id": ":sword:",
+   "atajos": [
+    ":sword:",
+    ":fight:"
+   ],
+   "grupo": "emoji",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": ":shield:",
+   "atajos": [
+    ":shield:"
+   ],
+   "grupo": "emoji",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "id": ":poke:",
+   "atajos": [
+    ":poke:",
+    ":pokeball:"
+   ],
+   "grupo": "emoji",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": ":blush:",
+   "atajos": [
+    ":blush:"
+   ],
+   "grupo": "clan",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "id": ":comfy:",
+   "atajos": [
+    ":comfy:"
+   ],
+   "grupo": "clan",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "id": ":pat:",
+   "atajos": [
+    ":pat:"
+   ],
+   "grupo": "clan",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "id": ":hi:",
+   "atajos": [
+    ":hi:"
+   ],
+   "grupo": "clan",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": ":shy:",
+   "atajos": [
+    ":shy:"
+   ],
+   "grupo": "clan",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "id": ":corazon:",
+   "atajos": [
+    ":corazon:"
+   ],
+   "grupo": "clan",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": ":stonks:",
+   "atajos": [
+    ":stonks:"
+   ],
+   "grupo": "clan",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "id": ":furia:",
+   "atajos": [
+    ":furia:"
+   ],
+   "grupo": "clan",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "id": ":gatito:",
+   "atajos": [
+    ":gatito:"
+   ],
+   "grupo": "clan",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": ":ban:",
+   "atajos": [
+    ":ban:"
+   ],
+   "grupo": "clan",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "id": ":cafe:",
+   "atajos": [
+    ":cafe:"
+   ],
+   "grupo": "clan",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "id": ":chill:",
+   "atajos": [
+    ":chill:"
+   ],
+   "grupo": "clan",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "id": ":payaso:",
+   "atajos": [
+    ":payaso:"
+   ],
+   "grupo": "clan",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": ":baile:",
+   "atajos": [
+    ":baile:"
+   ],
+   "grupo": "clan",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "id": ":echar:",
+   "atajos": [
+    ":echar:"
+   ],
+   "grupo": "clan",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "id": ":intenso:",
+   "atajos": [
+    ":intenso:"
+   ],
+   "grupo": "clan",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "id": ":toma:",
+   "atajos": [
+    ":toma:"
+   ],
+   "grupo": "clan",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": ":selfie:",
+   "atajos": [
+    ":selfie:"
+   ],
+   "grupo": "clan",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "id": ":paso:",
+   "atajos": [
+    ":paso:"
+   ],
+   "grupo": "clan",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "id": ":tapado:",
+   "atajos": [
+    ":tapado:"
+   ],
+   "grupo": "clan",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "id": ":maullido:",
+   "atajos": [
+    ":maullido:"
+   ],
+   "grupo": "clan",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "id": ":mira:",
+   "atajos": [
+    ":mira:"
+   ],
+   "grupo": "clan",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "id": ":aprobado:",
+   "atajos": [
+    ":aprobado:"
+   ],
+   "grupo": "clan",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "id": ":duda:",
+   "atajos": [
+    ":duda:"
+   ],
+   "grupo": "clan",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "id": ":go:",
+   "atajos": [
+    ":go:",
+    ":grita:"
+   ],
+   "grupo": "clan",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "id": ":feliz:",
+   "atajos": [
+    ":feliz:"
+   ],
+   "grupo": "clan",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "id": ":ilegal:",
+   "atajos": [
+    ":ilegal:"
+   ],
+   "grupo": "clan",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "id": ":estoybien:",
+   "atajos": [
+    ":estoybien:"
+   ],
+   "grupo": "clan",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "id": ":jeje:",
+   "atajos": [
+    ":jeje:"
+   ],
+   "grupo": "clan",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "id": ":rey:",
+   "atajos": [
+    ":rey:"
+   ],
+   "grupo": "clan",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "id": ":confuso:",
+   "atajos": [
+    ":confuso:"
+   ],
+   "grupo": "clan",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "id": ":musica:",
+   "atajos": [
+    ":musica:"
+   ],
+   "grupo": "clan",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "id": ":omg:",
+   "atajos": [
+    ":omg:"
+   ],
+   "grupo": "clan",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "id": ":facepalm:",
+   "atajos": [
+    ":facepalm:"
+   ],
+   "grupo": "clan",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "id": ":nooo:",
+   "atajos": [
+    ":nooo:"
+   ],
+   "grupo": "clan",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "id": ":palomitas:",
+   "atajos": [
+    ":palomitas:"
+   ],
+   "grupo": "clan",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "id": ":que:",
+   "atajos": [
+    ":que:"
+   ],
+   "grupo": "clan",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "id": ":sinon:",
+   "atajos": [
+    ":sinon:"
+   ],
+   "grupo": "clan",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "id": ":vege:",
+   "atajos": [
+    ":vege:"
+   ],
+   "grupo": "clan",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "id": ":ez:",
+   "atajos": [
+    ":ez:",
+    ":pepeEZ:"
+   ],
+   "grupo": "meme",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "id": ":pepesad:",
+   "atajos": [
+    ":pepesad:",
+    ":PepeSad:"
+   ],
+   "grupo": "meme",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "id": ":abrazo:",
+   "atajos": [
+    ":abrazo:",
+    ":Illuminati_corazon:",
+    ":pepelove:",
+    ":pepeLove:"
+   ],
+   "grupo": "meme",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "id": ":pepe:",
+   "atajos": [
+    ":pepe:",
+    ":pepe_04:"
+   ],
+   "grupo": "meme",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "id": ":swag:",
+   "atajos": [
+    ":swag:",
+    ":pepeswag:"
+   ],
+   "grupo": "meme",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "id": ":monka:",
+   "atajos": [
+    ":monka:",
+    ":PepeMonkaGiga:"
+   ],
+   "grupo": "meme",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "id": ":camara:",
+   "atajos": [
+    ":camara:",
+    ":pepeCamera:"
+   ],
+   "grupo": "meme",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": ":dormir:",
+   "atajos": [
+    ":dormir:",
+    ":pepeSleep:"
+   ],
+   "grupo": "meme",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "id": ":espada:",
+   "atajos": [
+    ":espada:",
+    ":pepeSword:"
+   ],
+   "grupo": "meme",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "id": ":pepeno:",
+   "atajos": [
+    ":pepeno:",
+    ":pepeNO:"
+   ],
+   "grupo": "meme",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "id": ":pepesi:",
+   "atajos": [
+    ":pepesi:",
+    ":pepeYES:"
+   ],
+   "grupo": "meme",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "id": ":pipa:",
+   "atajos": [
+    ":pipa:",
+    ":pepeConPipa:"
+   ],
+   "grupo": "meme",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "id": ":cruz:",
+   "atajos": [
+    ":cruz:",
+    ":peepocruz:"
+   ],
+   "grupo": "meme",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": ":simp:",
+   "atajos": [
+    ":simp:",
+    ":PeepoSimp:"
+   ],
+   "grupo": "meme",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "id": ":caca:",
+   "atajos": [
+    ":caca:",
+    ":peepoPooPoo:"
+   ],
+   "grupo": "meme",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "id": ":pepewow:",
+   "atajos": [
+    ":pepewow:"
+   ],
+   "grupo": "meme",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": ":baneo:",
+   "atajos": [
+    ":baneo:",
+    ":Illuminati_ban:"
+   ],
+   "grupo": "meme",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "id": ":kekw:",
+   "atajos": [
+    ":kekw:",
+    ":KEKW:"
+   ],
+   "grupo": "meme",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "id": ":troll:",
+   "atajos": [
+    ":troll:",
+    ":Trollface:"
+   ],
+   "grupo": "meme",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": ":pressf:",
+   "atajos": [
+    ":pressf:",
+    ":Fkeyboard:"
+   ],
+   "grupo": "meme",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "id": ":enfadao:",
+   "atajos": [
+    ":enfadao:"
+   ],
+   "grupo": "meme",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": ":maestro:",
+   "atajos": [
+    ":maestro:"
+   ],
+   "grupo": "meme",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "id": ":aldeano:",
+   "atajos": [
+    ":aldeano:",
+    ":villager:"
+   ],
+   "grupo": "meme",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": ":spoink:",
+   "atajos": [
+    ":spoink:",
+    ":spoinkgun:"
+   ],
+   "grupo": "meme",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "id": ":piplup:",
+   "atajos": [
+    ":piplup:",
+    ":piplupcry:"
+   ],
+   "grupo": "meme",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": ":shrug:",
+   "atajos": [
+    ":shrug:",
+    ":eeveeshrug:"
+   ],
+   "grupo": "meme",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "id": ":oshawott:",
+   "atajos": [
+    ":oshawott:",
+    ":oshalove:"
+   ],
+   "grupo": "meme",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": ":siii:",
+   "atajos": [
+    ":siii:"
+   ],
+   "grupo": "meme",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "id": ":ay:",
+   "atajos": [
+    ":ay:"
+   ],
+   "grupo": "meme",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": ":recalcar:",
+   "atajos": [
+    ":recalcar:",
+    ":cabarecalcar:"
+   ],
+   "grupo": "meme",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "id": ":emoji_1:",
+   "atajos": [
+    ":emoji_1:",
+    ":perroduda:"
+   ],
+   "grupo": "meme",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "id": ":asombro:",
+   "atajos": [
+    ":asombro:",
+    ":emoji_4:"
+   ],
+   "grupo": "meme",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": ":wvhat:",
+   "atajos": [
+    ":wvhat:",
+    ":HolaGabySoyWvhat:"
+   ],
+   "grupo": "meme",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "id": ":noo:",
+   "atajos": [
+    ":noo:"
+   ],
+   "grupo": "meme",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": ":shut:",
+   "atajos": [
+    ":shut:"
+   ],
+   "grupo": "meme",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "id": ":uy:",
+   "atajos": [
+    ":uy:"
+   ],
+   "grupo": "meme",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": ":paypal:",
+   "atajos": [
+    ":paypal:",
+    ":PayPal:"
+   ],
+   "grupo": "meme",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "id": ":esoo:",
+   "atajos": [
+    ":esoo:"
+   ],
+   "grupo": "meme",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": ":whisky:",
+   "atajos": [
+    ":whisky:",
+    ":bluelabel:"
+   ],
+   "grupo": "meme",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "id": ":buenintento:",
+   "atajos": [
+    ":buenintento:",
+    ":buenintentosherry:"
+   ],
+   "grupo": "meme",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": ":mono:",
+   "atajos": [
+    ":mono:",
+    ":monkey:"
+   ],
+   "grupo": "emoji",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "id": ":cucaracha:",
+   "atajos": [
+    ":cucaracha:",
+    ":cockroach:"
+   ],
+   "grupo": "emoji",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": ":rat:",
+   "atajos": [
+    ":rat:",
+    ":rata:"
+   ],
+   "grupo": "emoji",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "id": ":arcoiris:",
+   "atajos": [
+    ":arcoiris:",
+    ":rainbow_flag:"
+   ],
+   "grupo": "emoji",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": ":whale:",
+   "atajos": [
+    ":whale:",
+    ":ballena:"
+   ],
+   "grupo": "emoji",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "id": ":ducha:",
+   "atajos": [
+    ":ducha:",
+    ":shower:"
+   ],
+   "grupo": "emoji",
+   "x": 0,
+   "y": 9
+  }
+ ]
+}

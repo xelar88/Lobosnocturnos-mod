@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "lobosnocturnos",
+  "version": "6.1.0",
+  "name": "Lobos Nocturnos",
+  "description": "Receptor del clan Lobos Nocturnos: la web del clan dentro del juego con una barra lateral que dirige el clan (pestañas desde el servidor), el organizador del PC y el Centro de crianza de Cobblemon, el conteo de salvajes debilitados y el puente de susurros, alianza y TP. Nunca libera nada. Solo cliente.",
+  "authors": [
+    "__Rosado__"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/lobosnocturnos/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.lobosnocturnos.arranque.LobosNocturnos"
+    ]
+  },
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "java": ">=21"
+  },
+  "mixins": [
+    "lobosnocturnos.mixins.json"
+  ],
+  "suggests": {
+    "cobblemon": ">=1.7.0"
+  },
+  "breaks": {
+    "lobosnocturnos_pc": "*",
+    "lobosnocturnos_criadores": "*"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/mcef-fabric-2.1.6-1.21.1.jar"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+/* Tema «Noche de manada» (id noche): el tema base del clan, el que ve quien no ha elegido ninguno
+   (tema.json "defecto": true). Diseño y repaso en docs/rediseno/v3/15-temas.md §3.A y §5.
+   Morado profundo y cálido: la luz viene de una luna ámbar, no de neones. Fuera de la portada: paneles con el canto
+   de arriba encendido por la luna y rótulos con media luna; estrellas fijas y una linde de pinos al pie de la
+   ventana; la cabecera de la wiki con la constelación del lobo y la del perfil con el rastro de la manada; tablas,
+   pestañas y estados vacíos con luz de luna. El emblema del menú es el logo original del clan, sin tocar.
+   Letra: Chakra Petch (la del clan) en títulos, Manrope en texto. Sin animaciones en bucle.
+   Recursos propios: manada-luna.webp (portada de Inicio, pintada con Gemini y recortada a mano), estrellas.svg,
+   cresta.svg, constelacion.svg, huellas.svg, pelaje.svg; aullido.svg queda como reserva del boceto. */
+
+:root[data-tema="noche"] {
+  /* propios */
+  --x-menu: #160E26;
+  --x-ambar-luz: rgba(246, 203, 138, .5);
+
+  --c-fondo: #120B1E;
+  --c-sup-1: #1C1330;
+  --c-sup-2: #271B40;
+  --c-sup-3: #33244F;
+  --c-linea: #3C2B5C;
+  --c-linea-alta: #5D4688;
+  --c-separador: rgba(214, 196, 255, .1);
+
+  --c-texto: #F4EEFF;
+  --c-texto-2: #CBBEE6;
+  --c-texto-3: #ADA0CB;
+
+  --c-accion: #F2B35E;
+  --c-accion-hover: #F7C57E;
+  --c-accion-pulsado: #E39D45;
+  --c-sobre-accion: #2A1606;
+
+  --c-seleccion: #C9AEFF;
+  --c-seleccion-suave: #35265A;
+  --c-seleccion-suave-2: #413069;
+  --c-foco: #C9AEFF;
+  --c-ok: #74DCA5;
+  --c-ok-suave: #1D3330;
+  --c-ok-suave-2: #253F3B;
+  --c-sobre-ok: #0A1E14;
+  --c-peligro: #FF8A94;
+  --c-peligro-suave: #3D1E33;
+  --c-peligro-suave-2: #4A253E;
+  --c-sobre-peligro: #2A0A10;
+  --c-epico: #A66BFF;
+  --c-epico-tinta: #CDA8FF;
+  --c-epico-suave: #3A2266;
+  --c-epico-borde: rgba(166, 107, 255, .6);
+  --c-moneda: #F4C46A;
+  --c-moneda-suave: #3A2A22;
+
+  --c-dato: #B9A4EC;
+  --c-dato-max: #F2B35E;
+  --c-barra-vacia: #30234B;
+  --c-barra-vacia-alta: #3E2E5E;
+  --c-rareza-comun: #CBBEE6;
+  --c-rareza-raro: #86BEFF;
+  --c-rareza-epico: #CDA8FF;
+  --c-rareza-legendario: #F4C46A;
+  --c-halo-legendario: rgba(244, 196, 106, .35);
+  --c-halo-epico: rgba(166, 107, 255, .35);
+
+  --c-velo: rgba(8, 4, 14, .72);
+  --c-luz: rgba(214, 196, 255, .06);
+  --c-luz-alta: rgba(246, 203, 138, .45);
+  --c-resplandor: rgba(242, 179, 94, .08);
+  --c-bruma-hielo: rgba(140, 90, 230, .22);
+  --c-bruma-epica: rgba(242, 179, 94, .16);
+  --c-fondo-velo: rgba(18, 11, 30, .92);
+  --c-fondo-nada: rgba(18, 11, 30, 0);
+  --c-peana: rgba(6, 2, 12, .55);
+  --c-silueta: #3C2B5C;
+
+  --c-linea-menu: #2C1F45;
+  --c-menu-texto: #B9ACD6;
+  --c-menu-activo: #F4EEFF;
+  --c-menu-marca: #F2B35E;
+  --c-desliz: #4A3770;
+  --c-desliz-fondo: #160E26;
+
+  /* fondos: el cielo baja de morado a casi negro; la luna calienta la esquina de arriba */
+  --fondo-pagina: radial-gradient(70% 60% at 100% 0, rgba(242, 179, 94, .10), rgba(18, 11, 30, 0) 70%),
+                  linear-gradient(180deg, #1A1030 0, #120B1E 55%, #0D0817 100%);
+  --fondo-menu: #160E26;
+  --fondo-barra: #140D22;
+  --fondo-panel: linear-gradient(180deg, #20163A 0, #1C1330 64px);
+  --fondo-panel-alto: #271B40;
+  --fondo-panel-luz: radial-gradient(120% 90% at 100% 0, rgba(242, 179, 94, .09), rgba(28, 19, 48, 0) 60%), #1C1330;
+  --fondo-dialogo: #1C1330;
+  --fondo-tabla-cab: #1C1330;
+  --fondo-portada: #1A1030;
+  --fondo-arte: radial-gradient(60% 60% at 50% 42%, rgba(166, 107, 255, .22), rgba(39, 27, 64, 0) 70%), #231839;
+  --fondo-op-activa: linear-gradient(90deg, rgba(242, 179, 94, .16), rgba(242, 179, 94, 0) 85%);
+
+  /* marco: canto superior encendido por la luna */
+  --borde-ancho: 1px;
+  --borde-panel: linear-gradient(180deg, rgba(246, 203, 138, .42) 0, #3C2B5C 26px, #2E2148 100%);
+  --borde-control: linear-gradient(180deg, #6B5394 0, #3C2B5C 100%);
+
+  --r-panel: 10px; --r-portada: 14px; --r-tarjeta: 10px; --r-dialogo: 14px; --r-toast: 10px;
+  --r-boton: 8px; --r-boton-plano: 6px; --r-campo: 8px; --r-chip: 8px; --r-tipo: 6px; --r-etiq: 4px;
+  --r-segmento: 8px; --r-seg: 2px; --r-caja: 8px; --r-op: 8px; --r-1: 3px; --r-2: 6px;
+
+  --sombra-panel: 0 10px 24px -14px rgba(4, 0, 10, .9);
+  --sombra-tarjeta: 0 10px 20px -12px rgba(4, 0, 10, .9);
+  --sombra-boton: 0 4px 14px -6px rgba(242, 179, 94, .55);
+  --sombra-1: 0 10px 22px rgba(4, 0, 10, .6);
+  --sombra-2: 0 22px 48px rgba(4, 0, 10, .7);
+
+  --f-titular: "Chakra Petch", "Manrope", system-ui, sans-serif;
+  --f-texto: "Manrope", system-ui, sans-serif;
+  --peso-titular: 700;
+  --peso-titular-alto: 700;
+  --rotulo-espaciado: .1em;
+  --heroe-espaciado: 0;
+}
+
+/* ---------- Carcasa ---------- */
+:root[data-tema="noche"] .rail { background-image: url("pelaje.svg"); background-size: 64px 64px; }
+:root[data-tema="noche"] .rail__op:hover { background: rgba(214, 196, 255, .06); color: var(--c-texto); }
+:root[data-tema="noche"] .rail__op[aria-current="page"] .rail__icono { filter: drop-shadow(0 0 6px rgba(242, 179, 94, .45)); }
+:root[data-tema="noche"][data-menu="lateral"] .rail__op::before { width: 3px; border-radius: 3px; box-shadow: 0 0 10px rgba(242, 179, 94, .6); }
+:root[data-tema="noche"][data-menu="superior"] .rail__op::before { border-radius: 3px 3px 0 0; box-shadow: 0 0 10px rgba(242, 179, 94, .6); }
+:root[data-tema="noche"] .cabecera,
+:root[data-tema="noche"] .utiles { box-shadow: 0 1px 0 rgba(246, 203, 138, .07); }
+:root[data-tema="noche"] .cabecera__titulo { letter-spacing: .01em; }
+:root[data-tema="noche"] .cabecera__saldo { color: var(--c-moneda); }
+
+/* ---------- Paneles: canto de luna y rótulo con media luna ---------- */
+:root[data-tema="noche"] .panel__rotulo { color: var(--c-texto-2); }
+:root[data-tema="noche"] .panel__rotulo::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--e-2); vertical-align: 1px;
+  border-radius: 50%; box-shadow: inset -2.5px 1px 0 0 var(--c-accion); transform: rotate(-20deg);
+}
+:root[data-tema="noche"] .panel__pie { box-shadow: inset 0 1px 0 var(--c-separador); }
+:root[data-tema="noche"] .panel--alto .panel__cuerpo { box-shadow: inset 0 1px 0 rgba(246, 203, 138, .08); }
+
+/* ---------- Tarjetas ---------- */
+:root[data-tema="noche"] .tarjeta__img {
+  background: radial-gradient(80% 90% at 50% 100%, rgba(166, 107, 255, .2), rgba(39, 27, 64, 0) 70%), var(--c-sup-2);
+}
+:root[data-tema="noche"] .tarjeta:hover { transform: translateY(-2px); transition: transform var(--m-rapido) var(--m-salida); }
+/* la rareza no va solo por color: la esquina lleva una, dos o tres franjas (raro, épico, legendario) */
+:root[data-tema="noche"] .tarjeta--epico .tarjeta__esquina {
+  width: 28px; height: 28px;
+  background: linear-gradient(225deg, var(--_rareza) 0 38%, rgba(0, 0, 0, 0) 38% 52%, var(--_rareza) 52% 66%, rgba(0, 0, 0, 0) 66%);
+}
+:root[data-tema="noche"] .tarjeta--legendario .tarjeta__esquina {
+  width: 34px; height: 34px;
+  background: linear-gradient(225deg, var(--_rareza) 0 30%, rgba(0, 0, 0, 0) 30% 40%, var(--_rareza) 40% 52%,
+    rgba(0, 0, 0, 0) 52% 62%, var(--_rareza) 62% 72%, rgba(0, 0, 0, 0) 72%);
+}
+:root[data-tema="noche"] .tarjeta--legendario { box-shadow: 0 0 18px -4px var(--c-halo-legendario); }
+/* nombres largos de la tienda y el armario: dos líneas antes que «…» */
+:root[data-tema="noche"] .tarjeta__nombre.elipsis {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal;
+}
+
+/* ---------- Controles ---------- */
+:root[data-tema="noche"] .btn--primario { font-weight: 700; }
+:root[data-tema="noche"] .pest__op::after { background: var(--c-accion); box-shadow: 0 0 8px rgba(242, 179, 94, .5); border-radius: 2px; }
+:root[data-tema="noche"] .pest--segmento > .pest__op::after,
+:root[data-tema="noche"] .pest--vertical > .pest__op::after { background: var(--c-seleccion); box-shadow: none; }
+:root[data-tema="noche"] .jug__cara--96,
+:root[data-tema="noche"] .jug__cara--128 { box-shadow: 0 0 0 2px #2E2148, 0 0 0 3px rgba(246, 203, 138, .45); }
+:root[data-tema="noche"] .t-heroe { text-shadow: 0 2px 0 rgba(6, 2, 12, .6); }
+
+/* ---------- Tablas: cabecera bajo la luna, fila elegida con su marca ---------- */
+:root[data-tema="noche"] .tabla th {
+  color: var(--c-texto-3); letter-spacing: var(--rotulo-espaciado);
+  box-shadow: inset 0 -1px 0 var(--c-linea), inset 0 -2px 0 rgba(246, 203, 138, .06);
+}
+:root[data-tema="noche"] .tabla tbody tr:hover td { background: rgba(214, 196, 255, .04); }
+:root[data-tema="noche"] .tabla tr[aria-current] td:first-child,
+:root[data-tema="noche"] .tabla tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--c-accion), inset 0 -1px 0 var(--c-separador); }
+
+/* ---------- Estados vacíos: el icono es una luna que alumbra ---------- */
+:root[data-tema="noche"] .estado__icono {
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgba(246, 203, 138, .55), #3C2B5C 55%, #2E2148);
+  box-shadow: 0 0 0 6px rgba(242, 179, 94, .05), 0 0 34px -6px rgba(242, 179, 94, .35);
+}
+:root[data-tema="noche"] .estado__icono::before {
+  border-radius: 50%;
+  background: radial-gradient(70% 70% at 35% 30%, #2B1E47, #1C1330 70%);
+}
+:root[data-tema="noche"] .estado__sobre { color: var(--c-moneda); }
+
+/* ---------- Portadas ---------- */
+:root[data-tema="noche"] .portada__arte {
+  background:
+    radial-gradient(40% 160% at 100% 0, rgba(242, 179, 94, .14), rgba(26, 16, 48, 0) 70%),
+    radial-gradient(50% 140% at 70% 100%, rgba(140, 90, 230, .2), rgba(26, 16, 48, 0) 70%),
+    linear-gradient(180deg, #24163E, #1A1030);
+}
+/* Inicio: la manada aúlla a la luna (manada-luna.webp: ya trae fundido el borde izquierdo) */
+:root[data-tema="noche"][data-destino="inicio"] .portada__arte {
+  background:
+    linear-gradient(270deg, rgba(20, 16, 41, .9) 0, rgba(20, 16, 41, .6) 170px, rgba(20, 16, 41, 0) 280px),
+    url("manada-luna.webp") right 200px center / auto 116% no-repeat,
+    url("estrellas.svg") 0 0 / 360px 360px,
+    radial-gradient(55% 160% at 70% 40%, rgba(140, 90, 230, .22), rgba(26, 16, 48, 0) 70%),
+    linear-gradient(180deg, #1A1431, #15102A 60%, #191330);
+}
+/* Wiki: la linde de pinos al pie y estrellas en todas sus cabeceras; en la portada de la wiki, además, la
+   constelación del lobo (en la ficha y en las páginas con cifras a la derecha no hay sitio para ella) */
+:root[data-tema="noche"][data-destino="wiki"] .wiki-portada__cab .portada__arte {
+  background:
+    url("constelacion.svg") right 22% top 6px / 200px 110px no-repeat,
+    url("cresta.svg") 0 100% / 480px 40px repeat-x,
+    url("estrellas.svg") 0 0 / 360px 360px,
+    radial-gradient(40% 160% at 100% 0, rgba(242, 179, 94, .12), rgba(26, 16, 48, 0) 70%),
+    radial-gradient(50% 140% at 70% 100%, rgba(140, 90, 230, .18), rgba(26, 16, 48, 0) 70%),
+    linear-gradient(180deg, #22153B, #1A1030);
+}
+:root[data-tema="noche"][data-destino="wiki"] .portada__arte {
+  background:
+    url("cresta.svg") 0 100% / 480px 40px repeat-x,
+    url("estrellas.svg") 0 0 / 360px 360px,
+    radial-gradient(40% 160% at 100% 0, rgba(242, 179, 94, .12), rgba(26, 16, 48, 0) 70%),
+    radial-gradient(50% 140% at 70% 100%, rgba(140, 90, 230, .18), rgba(26, 16, 48, 0) 70%),
+    linear-gradient(180deg, #22153B, #1A1030);
+}
+/* Perfil: el rastro de la manada cruza hacia la luna (el fondo comprado aún no se pinta aquí: cuando se pinte, que gane a esta regla) */
+:root[data-tema="noche"][data-destino="perfil"] .portada__arte {
+  background:
+    url("huellas.svg") right 36% bottom -8px / 320px 92px no-repeat,
+    url("estrellas.svg") 0 0 / 360px 360px,
+    radial-gradient(28% 150% at 96% 0, rgba(242, 179, 94, .16), rgba(26, 16, 48, 0) 70%),
+    radial-gradient(50% 140% at 60% 100%, rgba(140, 90, 230, .2), rgba(26, 16, 48, 0) 70%),
+    linear-gradient(180deg, #24163E, #1A1030);
+}
+:root[data-tema="noche"] .ficha__arte { box-shadow: inset -1px 0 0 var(--c-linea); }
+
+/* ---------- Ranking: el podio es una roca alumbrada por la luna ---------- */
+:root[data-tema="noche"] .podio__peana {
+  background: linear-gradient(180deg, #2E2148, #1C1330); box-shadow: inset 0 2px 0 rgba(201, 174, 255, .35), inset 0 0 0 1px #3C2B5C;
+}
+:root[data-tema="noche"] .podio__sitio--1 .podio__peana {
+  background: linear-gradient(180deg, #3A2A4A, #1C1330);
+  box-shadow: inset 0 2px 0 rgba(246, 203, 138, .85), inset 0 0 0 1px rgba(242, 179, 94, .45), 0 -10px 28px -14px rgba(242, 179, 94, .6);
+  color: var(--c-moneda);
+}
+:root[data-tema="noche"] .podio__sitio--1 .podio__cara { filter: drop-shadow(0 0 14px rgba(242, 179, 94, .35)); }
+html[data-efectos="bajos"]:root[data-tema="noche"] .portada__arte,
+html[data-efectos="bajos"]:root[data-tema="noche"][data-destino] .portada__arte { background: var(--c-sup-1); }
+html[data-efectos="bajos"]:root[data-tema="noche"] .rail { background-image: none; }
+
+/* ---------- Fondo de la ventana: pelaje, estrellas fijas y la linde de pinos al pie ---------- */
+:root[data-tema="noche"] .fondo .deco-1 { inset: 0; background: url("pelaje.svg") 0 0 / 64px 64px; }
+:root[data-tema="noche"] .fondo .deco-2 { inset: 0 0 30% 0; background: url("estrellas.svg") 0 0 / 360px 360px; opacity: .7; }
+:root[data-tema="noche"] .fondo .deco-3 { left: 0; right: 0; bottom: 0; height: 64px; background: url("cresta.svg") 0 100% / 480px 64px repeat-x; opacity: .75; }

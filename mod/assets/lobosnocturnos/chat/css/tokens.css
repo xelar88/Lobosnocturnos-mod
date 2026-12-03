@@ -1,0 +1,268 @@
+/* GENERADO por _fuente/tokens.py desde _fuente/tokens.json. No editar a mano. */
+
+/* 1 · Primitivas: la única capa con valores de color */
+:root {
+  --p-noche-0: #070B14;
+  --p-noche-1: #18233D;
+  --p-noche-2: #253355;
+  --p-noche-3: #2C3C62;
+  --p-noche-4: #3E517D;
+  --p-noche-5: #4C608D;
+  --p-luna-1: #E6EDF7;
+  --p-luna-2: #A3B3CE;
+  --p-luna-3: #9AAAC6;
+  --p-ambar: #FFB547;
+  --p-ambar-alto: #FFC670;
+  --p-ambar-bajo: #E89A2A;
+  --p-ambar-tinta: #1A1204;
+  --p-hielo: #6FE3FF;
+  --p-violeta: #8A2BE2;
+  --p-violeta-tinta: #B98CFF;
+  --p-verde: #5BE3A0;
+  --p-verde-tinta: #04140C;
+  --p-rojo: #FF6B78;
+  --p-rojo-tinta: #1A0508;
+  --p-acero: #6FAEFF;
+  --p-oro-lunar: #F4DFA0;
+  --p-dato: #A9C4F0;
+  --p-hielo-suave: #243E58;
+  --p-hielo-suave-2: #2F4C6D;
+  --p-ambar-suave: #38373E;
+  --p-ambar-suave-2: #444553;
+  --p-verde-suave: #213E4B;
+  --p-verde-suave-2: #2D4C60;
+  --p-rojo-suave: #3D2F46;
+  --p-rojo-suave-2: #483C5B;
+  --p-violeta-suave: #3A256E;
+  --p-violeta-suave-2: #43317F;
+  --p-velo: rgba(4, 7, 14, .72);
+  --p-luz: rgba(230, 237, 247, .14);
+  --p-luz-alta: rgba(230, 237, 247, .28);
+  --p-separador: rgba(163, 179, 206, .14);
+  --p-hielo-resplandor: rgba(111, 227, 255, .07);
+  --p-hielo-bruma: rgba(111, 227, 255, .16);
+  --p-violeta-bruma: rgba(138, 43, 226, .3);
+  --p-violeta-tinta-borde: rgba(185, 140, 255, .6);
+  --p-oro-lunar-halo: rgba(244, 223, 160, .35);
+  --p-violeta-halo: rgba(185, 140, 255, .35);
+  --p-noche-0-velo: rgba(7, 11, 20, .92);
+  --p-noche-0-nada: rgba(7, 11, 20, 0);
+  --p-sombra-media: rgba(0, 0, 0, .5);
+  --p-sombra-fuerte: rgba(0, 0, 0, .65);
+  --p-peana: rgba(0, 0, 0, .45);
+}
+
+/* 2 · Semánticas: lo que leen componentes y vistas */
+:root {
+  --c-fondo: var(--p-noche-0);
+  --c-sup-1: var(--p-noche-1);
+  --c-sup-2: var(--p-noche-2);
+  --c-sup-3: var(--p-noche-3);
+  --c-linea: var(--p-noche-4);
+  --c-linea-alta: var(--p-noche-5);
+  --c-separador: var(--p-separador);
+  --c-texto: var(--p-luna-1);
+  --c-texto-2: var(--p-luna-2);
+  --c-texto-3: var(--p-luna-3);
+  --c-accion: var(--p-ambar);
+  --c-accion-hover: var(--p-ambar-alto);
+  --c-accion-pulsado: var(--p-ambar-bajo);
+  --c-sobre-accion: var(--p-ambar-tinta);
+  --c-seleccion: var(--p-hielo);
+  --c-seleccion-suave: var(--p-hielo-suave);
+  --c-seleccion-suave-2: var(--p-hielo-suave-2);
+  --c-foco: var(--p-hielo);
+  --c-ok: var(--p-verde);
+  --c-ok-suave: var(--p-verde-suave);
+  --c-ok-suave-2: var(--p-verde-suave-2);
+  --c-sobre-ok: var(--p-verde-tinta);
+  --c-peligro: var(--p-rojo);
+  --c-peligro-suave: var(--p-rojo-suave);
+  --c-peligro-suave-2: var(--p-rojo-suave-2);
+  --c-sobre-peligro: var(--p-rojo-tinta);
+  --c-epico: var(--p-violeta);
+  --c-epico-tinta: var(--p-violeta-tinta);
+  --c-epico-suave: var(--p-violeta-suave);
+  --c-epico-borde: var(--p-violeta-tinta-borde);
+  --c-moneda: var(--p-ambar);
+  --c-moneda-suave: var(--p-ambar-suave);
+  --c-dato: var(--p-dato);
+  --c-dato-max: var(--p-luna-1);
+  --c-rareza-comun: var(--p-luna-2);
+  --c-rareza-raro: var(--p-acero);
+  --c-rareza-epico: var(--p-violeta-tinta);
+  --c-rareza-legendario: var(--p-oro-lunar);
+  --c-halo-legendario: var(--p-oro-lunar-halo);
+  --c-halo-epico: var(--p-violeta-halo);
+  --c-velo: var(--p-velo);
+  --c-luz: var(--p-luz);
+  --c-luz-alta: var(--p-luz-alta);
+  --c-resplandor: var(--p-hielo-resplandor);
+  --c-bruma-hielo: var(--p-hielo-bruma);
+  --c-bruma-epica: var(--p-violeta-bruma);
+  --c-fondo-velo: var(--p-noche-0-velo);
+  --c-fondo-nada: var(--p-noche-0-nada);
+  --c-peana: var(--p-peana);
+}
+
+/* 2 · Tipos (relleno oscuro, tinta clara, borde = tinta al 40 %) */
+:root {
+  --tipo-normal-relleno: #3A3A31;
+  --tipo-normal-tinta: #B4B488;
+  --tipo-normal-borde: rgba(180, 180, 136, .4);
+  --tipo-fire-relleno: #522119;
+  --tipo-fire-tinta: #FD7763;
+  --tipo-fire-borde: rgba(253, 119, 99, .4);
+  --tipo-water-relleno: #193152;
+  --tipo-water-tinta: #60A2FD;
+  --tipo-water-borde: rgba(96, 162, 253, .4);
+  --tipo-grass-relleno: #254C1F;
+  --tipo-grass-tinta: #65EC50;
+  --tipo-grass-borde: rgba(101, 236, 80, .4);
+  --tipo-electric-relleno: #524619;
+  --tipo-electric-tinta: #FDD73F;
+  --tipo-electric-borde: rgba(253, 215, 63, .4);
+  --tipo-ice-relleno: #1D464F;
+  --tipo-ice-tinta: #49D7F3;
+  --tipo-ice-borde: rgba(73, 215, 243, .4);
+  --tipo-fighting-relleno: #512B1A;
+  --tipo-fighting-tinta: #FB8653;
+  --tipo-fighting-borde: rgba(251, 134, 83, .4);
+  --tipo-poison-relleno: #3C1E4D;
+  --tipo-poison-tinta: #C77CF3;
+  --tipo-poison-borde: rgba(199, 124, 243, .4);
+  --tipo-ground-relleno: #493B22;
+  --tipo-ground-tinta: #E1B05B;
+  --tipo-ground-borde: rgba(225, 176, 91, .4);
+  --tipo-flying-relleno: #283843;
+  --tipo-flying-tinta: #78ADD4;
+  --tipo-flying-borde: rgba(120, 173, 212, .4);
+  --tipo-psychic-relleno: #52192E;
+  --tipo-psychic-tinta: #FD6AA0;
+  --tipo-psychic-borde: rgba(253, 106, 160, .4);
+  --tipo-bug-relleno: #464F1D;
+  --tipo-bug-tinta: #D7F349;
+  --tipo-bug-borde: rgba(215, 243, 73, .4);
+  --tipo-rock-relleno: #403E2B;
+  --tipo-rock-tinta: #C8BD75;
+  --tipo-rock-borde: rgba(200, 189, 117, .4);
+  --tipo-ghost-relleno: #432843;
+  --tipo-ghost-tinta: #D783D7;
+  --tipo-ghost-borde: rgba(215, 131, 215, .4);
+  --tipo-dragon-relleno: #191B52;
+  --tipo-dragon-tinta: #8D91FE;
+  --tipo-dragon-borde: rgba(141, 145, 254, .4);
+  --tipo-dark-relleno: #34313A;
+  --tipo-dark-tinta: #A99DC1;
+  --tipo-dark-borde: rgba(169, 157, 193, .4);
+  --tipo-steel-relleno: #2C3B40;
+  --tipo-steel-tinta: #7BB3C6;
+  --tipo-steel-borde: rgba(123, 179, 198, .4);
+  --tipo-fairy-relleno: #4F1D40;
+  --tipo-fairy-tinta: #F56DCD;
+  --tipo-fairy-borde: rgba(245, 109, 205, .4);
+}
+
+/* 2 · Tipografía, espaciado, forma, movimiento y capas */
+:root {
+  --f-titular: "Chakra Petch", "Manrope", system-ui, sans-serif;
+  --f-texto: "Manrope", system-ui, sans-serif;
+  --t-1: 12px;
+  --t-1-l: 16px;
+  --t-2: 13px;
+  --t-2-l: 18px;
+  --t-3-l: 22px;
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 20px;
+  --e-6: 24px;
+  --e-8: 32px;
+  --e-12: 48px;
+  --corte-1: 6px;
+  --corte-2: 10px;
+  --corte-3: 16px;
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-pildora: 999px;
+  --m-rapido: 120ms;
+  --m-medio: 220ms;
+  --m-lento: 420ms;
+  --m-salida: cubic-bezier(.2, .8, .2, 1);
+  --m-vaiven: cubic-bezier(.4, 0, .2, 1);
+  --z-pegado: 10;
+  --z-menu: 20;
+  --z-dialogo: 30;
+  --z-toast: 40;
+  --sombra-1: 0 6px 16px var(--p-sombra-media);
+  --sombra-2: 0 16px 40px var(--p-sombra-fuerte);
+  --contenido-max: 1560px;
+}
+
+/* 2 · Densidad compacta (ancho < 1100) con altos normales */
+:root {
+  --t-3: 14px;
+  --t-4: 16px;
+  --t-4-l: 22px;
+  --t-5: 20px;
+  --t-5-l: 26px;
+  --t-6: 28px;
+  --t-6-l: 32px;
+  --t-heroe: 44px;
+  --e-pagina: 16px;
+  --e-rejilla: 12px;
+  --e-panel: 12px;
+  --rail-ancho: 64px;
+  --alto-control: 36px;
+  --alto-control-g: 44px;
+  --alto-fila: 36px;
+  --alto-fila-pk: 52px;
+  --alto-barra: 48px;
+  --alto-rail: 60px;
+  --alto-cab: 36px;
+  --alto-pie: 40px;
+  --alto-pest: 40px;
+  --alto-seg: 32px;
+}
+
+/* Densidad normal (1100 <= ancho) */
+@media (min-width: 1100px) {
+  :root {
+    --t-3: 15px;
+    --t-4: 18px;
+    --t-4-l: 24px;
+    --t-5: 24px;
+    --t-5-l: 30px;
+    --t-6: 32px;
+    --t-6-l: 36px;
+    --t-heroe: 56px;
+    --e-pagina: 24px;
+    --e-rejilla: 16px;
+    --e-panel: 16px;
+    --rail-ancho: 72px;
+  }
+}
+
+/* Densidad amplia (ancho >= 1600) */
+@media (min-width: 1600px) {
+  :root {
+    --t-heroe: 64px;
+  }
+}
+
+/* Alto de compacta (regla de 1216x616: los tamaños verticales siguen el alto) */
+@media (max-height: 660px) {
+  :root {
+    --alto-control: 32px;
+    --alto-control-g: 40px;
+    --alto-fila: 32px;
+    --alto-fila-pk: 48px;
+    --alto-barra: 44px;
+    --alto-rail: 56px;
+    --alto-cab: 32px;
+    --alto-pie: 36px;
+    --alto-pest: 36px;
+    --alto-seg: 28px;
+  }
+}
